@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل ونصائح العقار - عقارات (Inspiration & Guider)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .insp-hero { padding: 60px 20px; background: #FFF; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .insp-hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        
+        .articles-grid {
+            max-width: 1200px; margin: 60px auto;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 0 20px;
+        }
+        
+        .article-card {
+            background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); transition: var(--transition);
+        }
+        .article-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .ac-img { height: 200px; width: 100%; object-fit: cover; }
+        .ac-content { padding: 25px; }
+        .ac-tag { color: var(--secondary); font-size: 0.85rem; font-weight: bold; margin-bottom: 10px; display: block; text-transform: uppercase; }
+        .ac-title { font-size: 1.3rem; margin-bottom: 15px; color: var(--text-main); }
+        .ac-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6; }
+        
+        .read-more { color: var(--primary); font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        
+        @media (max-width: 768px) {
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo" style="text-decoration:none;"><i class="fa-solid fa-house-chimney"></i> عقاراتي</a>
+            <nav class="nav-links">
+                <a href="index.html">للبيع</a>
+                <a href="inspiration.html" class="active">دليل الشراء والالهام</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="insp-hero">
+        <h1>دليل ونصائح العقار</h1>
+        <p>كل ما تحتاج معرفته عن شراء، بيع، أو تطوير عقارك في العراق.</p>
+    </div>
+
+    <div class="articles-grid">
+        <article class="article-card">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="ac-img">
+            <div class="ac-content">
+                <span class="ac-tag">دليل المشتري</span>
+                <h3 class="ac-title">كيف تحصل على مبادرة القروض السكنية من المصرف العقاري؟</h3>
+                <p class="ac-desc">دليل خطوة بخطوة لشروط وأحكام الحصول على قروض الإسكان والمبادرات الحكومية وشراء منزلك الأول بدون تعقيد.</p>
+                <a href="javascript:alert('جاري تحميل المقال...')" class="read-more">اقرأ المقال <i class="fa-solid fa-arrow-left-long"></i></a>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="ac-img">
+            <div class="ac-content">
+                <span class="ac-tag">نصائح البيع</span>
+                <h3 class="ac-title">5 نصائح لرفع قيمة عقارك قبل عرضه للبيع (Styling)</h3>
+                <p class="ac-desc">تجهيز العقار بشكل صحيح (Home Staging) يمكن أن يرفع قيمته بنسبة 15%. إليك ما يبحث عنه المشتري العراقي.</p>
+                <a href="javascript:alert('جاري تحميل المقال...')" class="read-more">اقرأ المقال <i class="fa-solid fa-arrow-left-long"></i></a>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="ac-img">
+            <div class="ac-content">
+                <span class="ac-tag">إلهام وتصميم</span>
+                <h3 class="ac-title">تطوير مساحتك الخارجية: أفكار للحدائق وكراج المنزل</h3>
+                <p class="ac-desc">أفكار ذكية وعصرية لاستغلال المساحات الخارجية في المنازل مهما كانت مساحتها صغيرة لتصبح واحة استرخاء.</p>
+                <a href="javascript:alert('جاري تحميل المقال...')" class="read-more">اقرأ المقال <i class="fa-solid fa-arrow-left-long"></i></a>
+            </div>
+        </article>
+    </div>
+
+    <div style="background:var(--primary); color:white; padding: 60px 20px; text-align:center; margin-top:40px;">
+        <h2>ميزة قريباً في السوق</h2>
+        <p style="max-width:600px; margin: 15px auto 30px; font-size:1.1rem; line-height:1.6;">
+            اقتداءً بكبرى المنصات العالمية، نحن بصدد إطلاق ميزة تتيح لك رؤية العقارات التي يجري التجهيز لبيعها قريباً لتتمكن من تقديم عرض استباقي قبل طرحها للعلن!
+        </p>
+        <button class="btn btn-outline" style="background:white; color:var(--primary);" onclick="let e=prompt('أدخل بريدك الإلكتروني:'); if(e) alert('تم التسجيل بنجاح!');">سجل ببريد ليصلك التحديث</button>
+    </div>
+
+</body>
+</html>

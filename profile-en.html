@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MyEqarat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/geo.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #F8FAFC; color: #1E293B; }
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .db-sidebar { width: 300px; background: white; padding: 40px 25px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; }
+        .sidebar-nav { flex: 1; display: flex; flex-direction: column; gap: 8px; margin-top: 30px; }
+        .nav-item { padding: 14px 20px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 15px; font-weight: 700; color: #64748B; transition: 0.2s; border:none; background:none; width:100%; text-align:left; }
+        .nav-item:hover, .nav-item.active { background: #F1F5F9; color: var(--primary); }
+        .db-main { flex: 1; padding: 60px; max-width: 1200px; }
+        .welcome-hero h1 { font-size: 2.2rem; font-weight: 800; color: #0F172A; }
+        .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 30px; border-radius: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid #F1F5F9; }
+        .stat-card .val { font-size: 2rem; font-weight: 800; color: var(--primary); }
+        .glass-panel { background: white; border-radius: 32px; padding: 40px; box-shadow: 0 4px 30px rgba(0,0,0,0.02); border: 1px solid #F1F5F9; margin-bottom: 40px; }
+        .tab-view { display: none; }
+        .tab-view.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        #approvalGateOverlay { position: fixed; inset: 0; background: #F8FAFC; z-index: 9999; display: none; align-items: center; justify-content: center; text-align: center; }
+        
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 20px; }
+        .modal-card { background: white; width: 100%; max-width: 900px; height: 95vh; display: flex; flex-direction: column; border-radius: 32px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid #E2E8F0; }
+        .modal-header { padding: 25px 35px; border-bottom: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center; }
+        .modal-body { flex: 1; overflow-y: auto; padding: 35px; background: #F8FAFC; }
+        .modal-footer { padding: 25px 35px; border-top: 1px solid #F1F5F9; background: white; display: flex; gap: 15px; justify-content: flex-end; }
+        
+        .property-grid-item { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #E2E8F0; transition: 0.3s; }
+        .property-grid-item:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .edit-input-field { width: 100%; padding: 12px 18px; border: 1px solid #CBD5E1; border-radius: 12px; margin-top: 8px; font-size: 0.95rem; outline: none; transition: 0.2s; }
+        .edit-input-field:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(2, 128, 144, 0.1); }
+    </style>
+</head>
+<body>
+    <div id="approvalGateOverlay">
+        <div style="background:white; padding:60px; border-radius:40px; max-width:550px; box-shadow:0 20px 50px rgba(0,0,0,0.05); margin:20px;">
+            <i class="fa-solid fa-hourglass-half" style="font-size:4rem; color:var(--primary); margin-bottom:30px;"></i>
+            <h1 style="font-weight:800; margin-bottom:15px;">Pending Approval</h1>
+            <p style="color:#64748B; margin-bottom:40px; line-height:1.6;">Your professional account is currently being reviewed by the MyEqarat team. You will gain full access once your office credentials are verified.</p>
+            <button onclick="logout()" class="btn btn-outline" style="width:100%;">Logout</button>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <aside class="db-sidebar">
+            <a href="index-en.html" class="logo" style="font-size:2rem; margin-bottom:40px; text-decoration:none;"><i class="fa-solid fa-house-chimney"></i> MyEqarat</a>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="overview"><i class="fa-solid fa-house"></i> Overview</button>
+                <button class="nav-item" data-tab="favorites"><i class="fa-solid fa-heart"></i> Saved Homes</button>
+                <span id="agentNavSection" style="display:none;">
+                    <button class="nav-item" data-tab="listings"><i class="fa-solid fa-building"></i> My Listings</button>
+                </span>
+                <button class="nav-item" data-tab="settings"><i class="fa-solid fa-user-gear"></i> Settings</button>
+            </nav>
+            <button onclick="logout()" class="nav-item" style="margin-top:auto; color:#EF4444;"><i class="fa-solid fa-power-off"></i> Logout</button>
+        </aside>
+
+        <main class="db-main">
+            <div class="welcome-hero">
+                <h1 id="welcomeTitle">Welcome back, 👋</h1>
+                <p style="color:#64748B; font-weight:500;">Check what's happening in the Iraqi real estate market today.</p>
+            </div>
+
+            <div id="overview" class="tab-view active">
+                <div class="stat-grid">
+                    <div class="stat-card"><h4>Saved</h4><div class="val">0</div></div>
+                    <div class="stat-card"><h4>Nearby</h4><div class="val">142</div></div>
+                    <div class="stat-card"><h4>My listings</h4><div class="val" id="portfolioCount">0</div></div>
+                </div>
+            </div>
+
+            <div id="favorites" class="tab-view">
+                <div class="glass-panel" style="text-align:center; padding:60px;">
+                    <i class="fa-solid fa-heart" style="font-size:3rem; color:#F1F5F9; margin-bottom:20px;"></i>
+                    <p>You haven't saved any homes yet.</p>
+                    <a href="index-en.html" class="btn btn-primary" style="margin-top:20px; display:inline-block;">Browse Homes</a>
+                </div>
+            </div>
+
+            <div id="listings" class="tab-view">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+                    <h3>Manage My Listings</h3>
+                    <button class="btn btn-primary" onclick="location.href='create-listing-en.html'">+ Add New Property</button>
+                </div>
+                <div id="myListingsContainer" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:25px;"></div>
+            </div>
+
+            <div id="settings" class="tab-view">
+                <div class="glass-panel">
+                    <h3>Profile & Office Settings</h3>
+                    <div id="agentProfileForm" style="display:none; grid-template-columns: 1fr 1fr; gap:20px;">
+                        <div class="input-wrap">
+                            <label style="font-weight:700;">Agency Name</label>
+                            <input type="text" id="editAgencyName" class="edit-input-field">
+                        </div>
+                        <div class="input-wrap">
+                            <label style="font-weight:700;">WhatsApp Phone</label>
+                            <input type="text" id="editAgencyPhone" class="edit-input-field">
+                        </div>
+                        <div class="input-wrap" style="grid-column: 1 / -1;">
+                            <label style="font-weight:700;">Operating Hub</label>
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:5px;">
+                                <select id="govSelect" class="edit-input-field" onchange="updateDistricts()">
+                                    <option value="">Select Governorate</option>
+                                </select>
+                                <select id="distSelect" class="edit-input-field">
+                                    <option value="">Select District</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-wrap" style="grid-column: 1 / -1;">
+                            <label style="font-weight:700;">Agency Logo</label>
+                            <div style="display:flex; align-items:center; gap:20px; margin-top:10px;">
+                                <div id="logoPreview" style="width:100px; height:100px; border-radius:20px; background:#F1F5F9; border:2px dashed #CBD5E1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                                    <i class="fa-solid fa-camera"></i>
+                                </div>
+                                <input type="file" id="agencyLogoFile" accept="image/*" style="display:none;" onchange="handleLogoUpload(this)">
+                                <button class="btn btn-outline" onclick="document.getElementById('agencyLogoFile').click()">Update Photo</button>
+                            </div>
+                            <input type="hidden" id="editAgencyLogo">
+                        </div>
+                        <button onclick="saveAgentProfile()" class="btn btn-primary" style="grid-column:1 / -1;">Save Dashboard Settings</button>
+                    </div>
+
+                    <div id="userProfileForm" style="display:none;">
+                        <p>General account settings.</p>
+                        <div style="margin-top:40px; padding:30px; background:#fef2f2; border-radius:24px; border:1px solid #fee2e2;">
+                            <h4 style="color:#991b1b;"><i class="fa-solid fa-triangle-exclamation"></i> Emergency Cache Reset</h4>
+                            <p style="font-size:0.9rem; color:#b91c1c; margin-bottom:20px;">Use this if you encounter "Memory Full" errors when uploading photos.</p>
+                            <button onclick="emergencyStorageReset()" class="btn" style="background:#dc2626; color:white; border:none;">Clear Local Storage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- COMPREHENSIVE EDIT MODAL -->
+    <div id="editListingModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Edit Property Information</h3>
+                <span onclick="closeEditModal()" style="cursor:pointer; font-size:1.8rem; color:#64748B;">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editPropId">
+                
+                <h4 style="margin-bottom:15px;">1. Property Type & Location</h4>
+                <div class="input-row" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:30px;">
+                    <div>
+                        <label>Property Type</label>
+                        <select id="editPropType" class="edit-input-field">
+                            <option value="House">House / Villa</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Land">Land</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Governorate</label>
+                        <select id="editGov" class="edit-input-field" onchange="updateEditDistricts()"></select>
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label>District / Area</label>
+                        <select id="editDist" class="edit-input-field"></select>
+                    </div>
+                </div>
+
+                <div id="editMap" style="height:250px; border-radius:20px; margin-bottom:30px; border:1px solid #E2E8F0;"></div>
+
+                <h4 style="margin-bottom:15px;">2. Pricing & Infrastructure</h4>
+                <div class="input-row" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:30px;">
+                    <div><label>Price (IQD)</label><input type="number" id="editPrice" class="edit-input-field"></div>
+                    <div><label>Area (m²)</label><input type="number" id="editArea" class="edit-input-field"></div>
+                    <div><label>Rooms</label><input type="number" id="editRooms" class="edit-input-field"></div>
+                    <div><label>Baths</label><input type="number" id="editBaths" class="edit-input-field"></div>
+                </div>
+
+                <h4 style="margin-bottom:15px;">3. Description</h4>
+                <div class="input-wrap" style="margin-bottom:30px;">
+                    <textarea id="editDesc" class="edit-input-field" rows="5" placeholder="Property description..."></textarea>
+                </div>
+
+                <h4 style="margin-bottom:15px;">4. Photos</h4>
+                <div id="editImagesContainer" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:10px; margin-bottom:20px;"></div>
+                <input type="file" id="addImagesInput" multiple accept="image/*" style="display:none;" onchange="handleEditImages(this)">
+                <button class="btn btn-outline" onclick="document.getElementById('addImagesInput').click()">+ Add More Photos</button>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeEditModal()" class="btn btn-outline">Cancel</button>
+                <button onclick="saveListingChanges()" class="btn btn-primary" id="saveEditBtn">Update Property</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user) { window.location.href = 'login-en.html'; }
+
+        // --- SESSION SYNC ---
+        const syncUsers = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+        const updatedUser = syncUsers.find(u => u.email === user.email);
+        if (updatedUser) {
+            if (updatedUser.status === 'banned') { localStorage.removeItem('currentUser'); window.location.href = 'index-en.html'; }
+            else { user = updatedUser; localStorage.setItem('currentUser', JSON.stringify(user)); }
+        }
+
+        if (user.role === 'agent' && user.status !== 'active') { document.getElementById('approvalGateOverlay').style.display = 'flex'; }
+        document.getElementById('welcomeTitle').textContent = `Welcome, ${user.name} 👋`;
+
+        if (user.role === 'agent') {
+            document.getElementById('agentNavSection').style.display = 'block';
+            document.getElementById('agentProfileForm').style.display = 'grid';
+            document.getElementById('editAgencyName').value = user.office || user.name;
+            document.getElementById('editAgencyPhone').value = user.phone || '';
+            
+            const gSel = document.getElementById('govSelect');
+            IRAQ_GEO.governorates.forEach(g => {
+                const o = document.createElement('option'); o.value=g.id; o.textContent=g.name.en;
+                if(user.governorate === g.id) o.selected = true;
+                gSel.appendChild(o);
+            });
+            updateDistricts(user.district);
+            renderMyListings();
+
+            // Populate Edit Modal Governorates
+            const editGov = document.getElementById('editGov');
+            IRAQ_GEO.governorates.forEach(g => {
+                const o = document.createElement('option'); o.value=g.id; o.textContent=g.name.en;
+                editGov.appendChild(o);
+            });
+        } else {
+            document.getElementById('userProfileForm').style.display = 'block';
+        }
+
+        function updateDistricts(pre) {
+            const dSel = document.getElementById('distSelect'); dSel.innerHTML = '<option value="">Select District</option>';
+            const selected = document.getElementById('govSelect').value;
+            if (IRAQ_GEO.districts[selected]) {
+                IRAQ_GEO.districts[selected].forEach(d => {
+                    const o = document.createElement('option'); o.value=d.id; o.textContent=d.name.en;
+                    if(pre === d.id) o.selected = true;
+                    dSel.appendChild(o);
+                });
+            }
+        }
+
+        function updateEditDistricts(pre) {
+            const dSel = document.getElementById('editDist'); dSel.innerHTML = '<option value="">Select District</option>';
+            const selected = document.getElementById('editGov').value;
+            if (IRAQ_GEO.districts[selected]) {
+                IRAQ_GEO.districts[selected].forEach(d => {
+                    const o = document.createElement('option'); o.value=d.id; o.textContent=d.name.en;
+                    if(pre === d.id) o.selected = true;
+                    dSel.appendChild(o);
+                });
+            }
+            // Map Jump
+            const gov = IRAQ_GEO.governorates.find(g => g.id === selected);
+            if (gov && editMap && editMarker) {
+                const c = [gov.lat, gov.lng];
+                editMap.setView(c, 11);
+                editMarker.setLatLng(c);
+            }
+        }
+
+        document.getElementById('editDist').onchange = function() {
+            const govId = document.getElementById('editGov').value;
+            const dist = IRAQ_GEO.districts[govId]?.find(d => d.id === this.value);
+            if (dist && editMap && editMarker) {
+                const c = [dist.lat, dist.lng];
+                editMap.setView(c, 13);
+                editMarker.setLatLng(c);
+            }
+        };
+
+        let editMap, editMarker, currentEditImages = [];
+        window.openEditModal = function(id) {
+            const listings = JSON.parse(localStorage.getItem('myeqarat_listings') || '[]');
+            const p = listings.find(l => l.id === id);
+            if(!p) return;
+            document.getElementById('editPropId').value = p.id;
+            document.getElementById('editPrice').value = p.price;
+            document.getElementById('editArea').value = p.area;
+            document.getElementById('editRooms').value = p.rooms || 0;
+            document.getElementById('editBaths').value = p.baths || 0;
+            document.getElementById('editDesc').value = p.description || '';
+            document.getElementById('editPropType').value = p.type.en || 'House';
+            document.getElementById('editGov').value = p.govId || '';
+            updateEditDistricts(p.address.en.split(',')[0].trim()); // Rough dist match
+            
+            currentEditImages = [...(p.images || [])];
+            renderEditImages();
+
+            document.getElementById('editListingModal').style.display = 'flex';
+
+            // Init Map in Modal
+            setTimeout(() => {
+                const center = [p.lat || 33.315, p.lng || 44.445];
+                if (!editMap) {
+                    editMap = L.map('editMap').setView(center, 13);
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(editMap);
+                    editMarker = L.marker(center, {draggable:true}).addTo(editMap);
+                } else {
+                    editMap.setView(center, 13);
+                    editMarker.setLatLng(center);
+                    editMap.invalidateSize();
+                }
+            }, 300);
+        };
+
+        function renderEditImages() {
+            const container = document.getElementById('editImagesContainer');
+            container.innerHTML = '';
+            currentEditImages.forEach((src, idx) => {
+                const div = document.createElement('div');
+                div.style.cssText = 'height:80px; border-radius:12px; overflow:hidden; position:relative;';
+                div.innerHTML = `<img src="${src}" style="width:100%; height:100%; object-fit:cover;"><span onclick="removeEditImage(${idx})" style="position:absolute; top:2px; right:2px; background:red; color:white; border-radius:50%; width:18px; height:18px; text-align:center; font-size:12px; cursor:pointer;">&times;</span>`;
+                container.appendChild(div);
+            });
+        }
+
+        window.removeEditImage = (idx) => { currentEditImages.splice(idx, 1); renderEditImages(); };
+
+        window.handleEditImages = async function(input) {
+            for (let f of input.files) {
+                const base64 = await compressImage(f);
+                currentEditImages.push(base64);
+            }
+            renderEditImages();
+        };
+
+        function compressImage(file) {
+            return new Promise(res => {
+                const reader = new FileReader(); reader.readAsDataURL(file);
+                reader.onload = e => {
+                    const img = new Image(); img.src = e.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas'); const MAX = 800;
+                        let w = img.width, h = img.height;
+                        if (w > h) { if (w > MAX) { h *= MAX / w; w = MAX; } } else { if (h > MAX) { w *= MAX / h; h = MAX; } }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        res(canvas.toDataURL('image/jpeg', 0.6));
+                    };
+                };
+            });
+        }
+
+        window.saveListingChanges = function() {
+            const id = parseInt(document.getElementById('editPropId').value);
+            const listings = JSON.parse(localStorage.getItem('myeqarat_listings') || '[]');
+            const idx = listings.findIndex(l => l.id === id);
+            if(idx !== -1) {
+                const govId = document.getElementById('editGov').value;
+                const distId = document.getElementById('editDist').value;
+                const govData = IRAQ_GEO.governorates.find(g=>g.id===govId);
+                const distData = IRAQ_GEO.districts[govId]?.find(d=>d.id===distId);
+                const type = document.getElementById('editPropType').value;
+
+                listings[idx].price = parseInt(document.getElementById('editPrice').value);
+                listings[idx].area = parseInt(document.getElementById('editArea').value);
+                listings[idx].rooms = parseInt(document.getElementById('editRooms').value);
+                listings[idx].baths = parseInt(document.getElementById('editBaths').value);
+                listings[idx].description = document.getElementById('editDesc').value;
+                listings[idx].type = { 
+                    en: type, 
+                    ar: type === 'House' ? 'بيت' : type === 'Apartment' ? 'شقة' : 'أرض',
+                    ku: type === 'House' ? 'خانوو' : type === 'Apartment' ? 'شووقە' : 'زەوی'
+                };
+                listings[idx].govId = govId;
+                listings[idx].address = {
+                    en: `${distData?.name.en || ''}, ${govData?.name.en || ''}`,
+                    ar: `${distData?.name.ar || ''}، ${govData?.name.ar || ''}`,
+                    ku: `${distData?.name.ku || ''}، ${govData?.name.ku || ''}`
+                };
+                listings[idx].lat = editMarker.getLatLng().lat;
+                listings[idx].lng = editMarker.getLatLng().lng;
+                listings[idx].images = currentEditImages;
+                listings[idx].image = currentEditImages[0] || '';
+
+                try {
+                    localStorage.setItem('myeqarat_listings', JSON.stringify(listings));
+                    alert('Property updated successfully!');
+                    closeEditModal();
+                    renderMyListings();
+                } catch(e) { alert('Storage full! Remove some images.'); }
+            }
+        };
+
+        window.closeEditModal = () => { document.getElementById('editListingModal').style.display = 'none'; };
+
+        function renderMyListings() {
+            const listings = JSON.parse(localStorage.getItem('myeqarat_listings') || '[]');
+            const container = document.getElementById('myListingsContainer');
+            const myItems = listings.filter(l => l.agent && l.agent.name === user.name && l.status !== 'sold');
+            document.getElementById('portfolioCount').textContent = myItems.length;
+            container.innerHTML = myItems.length ? '' : '<p>No active listings.</p>';
+            myItems.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'property-grid-item';
+                div.innerHTML = `
+                    <img src="${p.image}" style="width:100%; height:160px; object-fit:cover;">
+                    <div style="padding:15px;">
+                        <h4 style="margin:0;">${p.type.en} - ${p.area}m²</h4>
+                        <p style="font-size:1rem; color:var(--primary); font-weight:800; margin:5px 0;">${p.price.toLocaleString()} IQD</p>
+                        <p style="font-size:0.8rem; color:#64748B; margin-bottom:15px;"><i class="fa-solid fa-location-dot"></i> ${p.address.en}</p>
+                        <div style="display:flex; gap:10px;">
+                            <button onclick="openEditModal(${p.id})" class="btn btn-outline" style="flex:1; font-size:0.8rem; padding:10px;"><i class="fa-solid fa-edit"></i> Edit All</button>
+                            <button onclick="deleteListing(${p.id})" class="btn btn-outline" style="flex:1; font-size:0.8rem; padding:10px; color:red; border-color:#fee2e2;"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        window.deleteListing = function(id) {
+            if(confirm('Delete this listing permanently?')) {
+                const listings = JSON.parse(localStorage.getItem('myeqarat_listings') || '[]');
+                const filtered = listings.filter(l => l.id !== id);
+                localStorage.setItem('myeqarat_listings', JSON.stringify(filtered));
+                renderMyListings();
+            }
+        };
+
+        window.logout = () => { localStorage.removeItem('currentUser'); window.location.href = 'index-en.html'; };
+        window.emergencyStorageReset = () => { if (confirm('Purge all listing data from cache?')) { localStorage.removeItem('myeqarat_listings'); location.reload(); } };
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                if (!target) return;
+                document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-view').forEach(t => t.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

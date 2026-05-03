@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - MyEqarat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/geo.js"></script>
+    <style>
+        body { background: #F8FAFC; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Inter', sans-serif; }
+        .login-card { background: white; padding: 40px; border-radius: 24px; box-shadow: var(--shadow-lg); width: 100%; max-width: 450px; border: 1px solid var(--border-color); }
+        .login-card h1 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
+        .login-card p { color: var(--text-muted); margin-bottom: 30px; font-weight: 500; }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .input-wrap { margin-bottom: 20px; }
+        .input-wrap label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .input-wrap input, .input-wrap select { width: 100%; padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border-color); background: #F9FAFB; font-family: inherit; outline: none; transition: var(--transition); }
+        .input-wrap input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(2, 128, 144, 0.1); }
+        .btn-login { width: 100%; padding: 15px; border-radius: 12px; background: var(--primary); color: white; border: none; font-weight: 700; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+        .btn-login:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div style="text-align:center; margin-bottom: 30px;">
+            <div class="logo" style="justify-content:center; font-size: 2rem;"><i class="fa-solid fa-house-chimney"></i> MyEqarat</div>
+        </div>
+        <h1>Join MyEqarat</h1>
+        <p>Start your journey to find your perfect home in Iraq.</p>
+        
+        <form id="signupForm">
+            <div class="input-row">
+                <div class="input-wrap">
+                    <label>First Name</label>
+                    <input type="text" id="signupFirstName" placeholder="John" required>
+                </div>
+                <div class="input-wrap">
+                    <label>Last Name</label>
+                    <input type="text" id="signupLastName" placeholder="Doe" required>
+                </div>
+            </div>
+            
+            <div class="input-wrap">
+                <label>Email Address</label>
+                <input type="email" id="signupEmail" placeholder="name@company.com" required>
+            </div>
+            
+            <div class="input-wrap">
+                <label>I am a...</label>
+                <select id="roleSelect" required onchange="toggleAgentGeo()">
+                    <option value="user">Home Seeker (Buyer/Renter)</option>
+                    <option value="agent">Real Estate Agent / Office</option>
+                    <option value="owner">Property Owner</option>
+                </select>
+            </div>
+            <div id="agencyNameWrap" style="display:none; margin-bottom:20px;">
+                <label>Agency or Office Name</label>
+                <input type="text" id="agencyInput" placeholder="Mesopotamia Real Estate">
+            </div>
+            <div id="agentGeo" style="display:none; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:20px;">
+                <div class="input-wrap">
+                    <label>Governorate</label>
+                    <select id="govSelect" onchange="updateDistricts()"></select>
+                </div>
+                <div class="input-wrap">
+                    <label>District</label>
+                    <select id="distSelect"></select>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-wrap">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <div class="input-wrap">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div style="margin-bottom:20px; font-size:0.85rem; color:var(--text-muted); display:flex; align-items:flex-start; gap:10px;">
+                <input type="checkbox" required style="width:20px; height:20px; margin-top:2px;">
+                <span>I agree to the <a href="javascript:alert('Terms & Conditions accepted.')" style="color:var(--primary); font-weight:700;">Terms & Conditions</a> and the Privacy Policy.</span>
+            </div>
+
+            <button type="submit" class="btn-login">Create Account</button>
+        </form>
+        
+        <p style="margin-top:30px; text-align:center; font-size:0.9rem;">
+            Already have an account? <a href="login-en.html" style="color:var(--primary); font-weight:700;">Log in</a>
+        </p>
+    </div>
+
+    <script>
+        // Geo Init
+        const gSel = document.getElementById('govSelect');
+        IRAQ_GEO.governorates.forEach(g => {
+            const o = document.createElement('option'); o.value=g.id; o.textContent=g.name.en; gSel.appendChild(o);
+        });
+
+        function updateDistricts() {
+            const dSel = document.getElementById('distSelect'); dSel.innerHTML = '<option value="">Select District</option>';
+            const selected = document.getElementById('govSelect').value;
+            if (IRAQ_GEO.districts[selected]) {
+                IRAQ_GEO.districts[selected].forEach(d => {
+                    const o = document.createElement('option'); o.value=d.id; o.textContent=d.name.en; dSel.appendChild(o);
+                });
+            }
+        }
+
+        function toggleAgentGeo() {
+            const role = document.getElementById('roleSelect').value;
+            document.getElementById('agentGeo').style.display = (role === 'agent') ? 'grid' : 'none';
+            document.getElementById('agencyNameWrap').style.display = (role === 'agent') ? 'block' : 'none';
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value;
+            const firstName = document.getElementById('signupFirstName').value;
+            const lastName = document.getElementById('signupLastName').value;
+            const fullName = `${firstName} ${lastName}`;
+            const role = document.getElementById('roleSelect').value;
+            const govId = document.getElementById('govSelect').value;
+            const distId = document.getElementById('distSelect').value;
+            
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            if (users.some(u => u.email === email)) { alert('Email already registered'); return; }
+
+            const newUser = {
+                email,
+                name: fullName,
+                role: role,
+                office: role === 'agent' ? document.getElementById('agencyInput').value : '',
+                status: role === 'agent' ? 'pending' : 'active',
+                governorate: role === 'agent' ? govId : '',
+                district: role === 'agent' ? distId : '',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('myeqarat_users', JSON.stringify(users));
+            
+            alert(role === 'agent' ? 'Welcome! As an agent, your account is pending approval.' : 'Account created successfully!');
+            window.location.href = 'login-en.html';
+        });
+    </script>
+</body>
+</html>

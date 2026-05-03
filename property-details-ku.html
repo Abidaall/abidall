@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ڤێلای نایاب لە مەنسور - عەقارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background: #F8FAFC; color: var(--text-main); }
+        .gallery-grid { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 250px); gap: 15px; margin: 30px 0; border-radius: 24px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        .main-img { grid-row: span 2; }
+        .details-wrapper { display: grid; grid-template-columns: 1fr 380px; gap: 40px; }
+        .price-tag { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+        .amenity-chip-strip { display: flex; gap: 30px; padding: 25px 0; border-bottom: 1px solid var(--border-color); }
+        .a-chip { display: flex; flex-direction: column; gap: 5px; text-align: center; }
+        .a-chip i { font-size: 1.4rem; color: var(--primary); }
+        .sticky-sidebar { position: sticky; top: 100px; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-ku.html" class="logo"><i class="fa-solid fa-house-chimney"></i> عقاراتي</a>
+            <div class="nav-actions">
+                <a href="property-details.html" class="btn btn-outline" style="font-family:'Cairo';">العربية</a>
+                <a href="property-details-en.html" class="btn btn-outline" style="font-family:'Inter';">English</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="breadcrumb" style="margin-bottom: 20px;">
+            <a href="index-ku.html" style="color:var(--primary); text-decoration:none;"><i class="fa-solid fa-arrow-right"></i> گەڕانەوە بۆ لاپەڕەی سەرەکی</a>
+        </nav>
+        <div class="gallery-grid">
+            <div class="gallery-item main-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format" onerror="this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600'" alt="ڤێلا"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600607687940-4e2a09695d51?auto=format" onerror="this.src='https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=600'" alt="ناو"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600566753190-17f0bb2a6c3e?auto=format" onerror="this.src='https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=600'" alt="چێشتخانە"></div>
+        </div>
+
+        <div class="details-wrapper">
+            <div class="main-content">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <h1 style="font-size:2.2rem; font-weight:800;">ڤێلایەکی مۆدێرن و نایاب</h1>
+                    <div id="detailsPagePrice" class="price-tag">٤٥٠,٠٠٠,٠٠٠ د.ع</div>
+                </div>
+                <script>window.currentPropPrice = 450000000;</script>
+
+                <div class="amenity-chip-strip">
+                    <div class="a-chip"><i class="fa-solid fa-maximize"></i><span style="font-weight:800;">٣٠٠ م²</span></div>
+                    <div class="a-chip"><i class="fa-solid fa-bed"></i><span style="font-weight:800;">٤ ژوور</span></div>
+                </div>
+                <h3>شیکردنەوەی بازاڕ و ژێرخان</h3>
+                <p id="propertyDescription" style="line-height:1.8; color:var(--text-muted); margin-bottom:30px;">
+                    ئەم خانوو یان شوقەیە دەکەوێتە یەکێک لە ناوچە هەرە داواکراوەکانی بەغداد، کە کارەبای نیشتمانی ٢٤ کاتژمێری هەیە. ناوچەکە پارێزراوە و تەنها ٥ خولەک دوورە لە قوتابخانە نێودەوڵەتییەکان.
+                </p>
+                <h3 style="margin-top:40px; margin-bottom:20px;">شوێنی جوگرافی لەسەر نەخشە</h3>
+                <div id="propertyMap" style="height:350px; border-radius:24px; border:1px solid #eee; z-index:1;"></div>
+            </div>
+
+            <aside class="sticky-sidebar">
+                <div style="background:white; padding:30px; border-radius:24px; border:1px solid var(--border-color); text-align:center;">
+                    <div style="display:flex; align-items:center; gap:15px; margin-bottom:25px;">
+                        <div style="width:60px; height:60px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800;" id="agentLetter">د</div>
+                        <div>
+                            <h4 style="margin:0;" id="agentOffice">ئاژانسی عەقارات</h4>
+                            <p style="font-size:0.85rem; color:var(--text-muted);" id="agentName">بریکاری عەقارات بۆ خانووبەرە</p>
+                        </div>
+                    </div>
+                    <button id="whatsappBtn" class="btn btn-primary" style="width:100%; padding:15px; margin-bottom:15px;" onclick="window.open('https://wa.me/9647700000000')"><i class="fa-brands fa-whatsapp"></i> پەیوەندی بە واتسئەپ</button>
+                    <button id="callBtn" class="btn btn-outline" style="width:100%; padding:15px;"><i class="fa-solid fa-phone"></i> پەیوەندی تەلەفۆنی</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer style="padding:60px 0; background:white; border-top:1px solid var(--border-color); text-align:center; margin-top:50px;">
+        <div class="logo"><i class="fa-solid fa-house-chimney"></i> عقاراتي</div>
+    </footer>
+    <script src="js/geo.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        (function() {
+            const raw = localStorage.getItem('current_view_property');
+            if (raw) {
+                const prop = JSON.parse(raw);
+                document.title = (prop.title && prop.title.ku) ? prop.title.ku : document.title;
+                const h1 = document.querySelector('h1');
+                if (h1) h1.innerText = (prop.title && prop.title.ku) ? prop.title.ku : `${prop.type.ku} - ${prop.address.ku}`;
+                
+                const gal = document.querySelector('.gallery-grid');
+                if (prop.images && prop.images.length > 0) {
+                    gal.innerHTML = `
+                        <div class="gallery-item main-img"><img src="${prop.image || prop.images[0]}" onerror="this.src='https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800'"></div>
+                        <div class="gallery-item"><img src="${prop.images[1] || prop.images[0]}" onerror="this.src='https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=400'"></div>
+                        <div class="gallery-item"><img src="${prop.images[2] || prop.images[0]}" onerror="this.src='https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?w=400'"></div>
+                    `;
+                }
+
+                document.getElementById('detailsPagePrice').innerText = new Intl.NumberFormat('ckb-IQ').format(prop.price) + ' د.ع';
+                const usdPrice = Math.round(prop.price / 150000);
+                document.getElementById('detailsPagePrice').innerHTML += `<div style="font-size:1.2rem; color:var(--text-muted); font-weight:500;">≈ $${new Intl.NumberFormat('en-US').format(usdPrice)}</div>`;
+
+                const strip = document.querySelector('.amenity-chip-strip');
+                if (strip) {
+                    strip.innerHTML = `
+                        <div class="a-chip"><i class="fa-solid fa-maximize"></i><span style="font-weight:800;">${prop.area} م²</span></div>
+                        <div class="a-chip"><i class="fa-solid fa-bed"></i><span style="font-weight:800;">${prop.rooms} ژوور</span></div>
+                        <div class="a-chip"><i class="fa-solid fa-bath"></i><span style="font-weight:800;">${prop.baths || 2} گەرماو</span></div>
+                    `;
+                }
+                
+                document.getElementById('propertyDescription').innerText = (prop.description && prop.description.ku) ? prop.description.ku : prop.description || '';
+                
+                if (prop.agent) {
+                    document.getElementById('agentOffice').innerText = prop.agent.office || 'نوێنەری عەقارات';
+                    document.getElementById('agentName').innerText = prop.agent.name || 'شارەزای عەقارات';
+                    document.getElementById('agentLetter').innerText = (prop.agent.name || 'ئـ')[0];
+                    if(prop.agent.phone) {
+                        const cleanPhone = prop.agent.phone.replace(/[^0-9+]/g, '');
+                        document.getElementById('whatsappBtn').onclick = () => window.open('https://wa.me/' + cleanPhone);
+                        document.getElementById('callBtn').onclick = () => window.open('tel:' + cleanPhone);
+                    } else {
+                        document.getElementById('whatsappBtn').onclick = () => alert('ژمارەی مۆبایلی بریکار بەردەست نییە.');
+                        document.getElementById('callBtn').onclick = () => alert('ژمارەی مۆبایلی بریکار بەردەست نییە.');
+                    }
+                }
+
+                // Initialize Detail Map
+                if (prop.lat && prop.lng && document.getElementById('propertyMap')) {
+                    const dMap = L.map('propertyMap').setView([prop.lat, prop.lng], 15);
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png').addTo(dMap);
+                    L.marker([prop.lat, prop.lng]).addTo(dMap);
+                }
+            } else {
+                location.href = 'index-ku.html';
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>

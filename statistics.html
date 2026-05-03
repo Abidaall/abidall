@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤشر الأسعار والإحصائيات العقارية - عقارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #F5F7F9; }
+        .stats-hero {
+            background: #FFFFFF;
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .stats-hero h1 { font-size: 3rem; color: var(--text-main); margin-bottom: 15px; }
+        .stats-hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+        
+        .dashboard-grid {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .chart-card h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .chart-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; }
+        
+        /* Simulated CSS Chart */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            height: 250px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        .bar:hover { opacity: 0.8; }
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+        .bar-val {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+        
+        /* Key figures */
+        .key-figures {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .kf-box {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .kf-val { font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 5px; }
+        .kf-lbl { color: var(--text-muted); font-size: 0.9rem; }
+        .trend-up { color: #2A9D8F; font-size: 0.9rem; font-weight: bold; margin-top: 5px; display: block; }
+        .trend-down { color: #E63946; font-size: 0.9rem; font-weight: bold; margin-top: 5px; display: block; }
+
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .key-figures { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo" style="text-decoration:none;"><i class="fa-solid fa-house-chimney"></i> عقاراتي</a>
+            <nav class="nav-links">
+                <a href="index.html">للبيع</a>
+                <a href="statistics.html" class="active">الإحصائيات والسوق</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-primary">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="stats-hero">
+        <div class="container">
+            <span style="background:var(--primary); color:white; padding:5px 15px; border-radius:20px; font-weight:bold; font-size:0.9rem; margin-bottom:15px; display:inline-block;">حصري عبر عقارات</span>
+            <h1>مؤشر السوق العقاري العراقي</h1>
+            <p>حلل حركة السوق، واطلع على متوسط الأسعار حسب المحافظات والمدة الزمنية للبيع. بيانات مبنية على آلاف المبيعات الحقيقية.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Chart 1 -->
+        <div class="chart-card">
+            <h3>متوسط سعر المتر المربع (الأراضي)</h3>
+            <p class="chart-desc">مراقبة لتطور سعر المتر المربع السكني في العاصمة بغداد خلال الـ 6 أشهر الماضية.</p>
+            
+            <div class="bar-chart">
+                <div class="bar" style="height: 60%;"><span class="bar-val">1.2M</span><span class="bar-label">أيلول</span></div>
+                <div class="bar" style="height: 65%;"><span class="bar-val">1.3M</span><span class="bar-label">تشرين ١</span></div>
+                <div class="bar" style="height: 70%;"><span class="bar-val">1.4M</span><span class="bar-label">تشرين ٢</span></div>
+                <div class="bar" style="height: 68%;"><span class="bar-val">1.35M</span><span class="bar-label">كانون ١</span></div>
+                <div class="bar" style="height: 80%;"><span class="bar-val">1.6M</span><span class="bar-label">كانون ٢</span></div>
+                <div class="bar" style="height: 90%; background:var(--secondary);"><span class="bar-val">1.8M</span><span class="bar-label">شباط</span></div>
+            </div>
+            
+            <div style="text-align:center; padding-top:20px;">
+                <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> ارتفاع بنسبة 12% منذ الشهر الماضي</span>
+            </div>
+        </div>
+
+        <!-- Metric Boxes -->
+        <div class="chart-card" style="display:flex; flex-direction:column; justify-content:center;">
+            <h3 style="text-align:center;">إحصائيات العراق العامة هذا الأسبوع</h3>
+            <p class="chart-desc" style="text-align:center;">يتم تحديث هذه الأرقام يومياً بناءً على العقارات المباعة والمعروضة.</p>
+            
+            <div class="key-figures">
+                <div class="kf-box">
+                    <div class="kf-val">12</div>
+                    <div class="kf-lbl">متوسط أيام العرض</div>
+                    <span class="trend-up"><i class="fa-solid fa-caret-down"></i> أسرع بيومين</span>
+                </div>
+                <div class="kf-box">
+                    <div class="kf-val">3,450</div>
+                    <div class="kf-lbl">عقار معروض جديد</div>
+                    <span class="trend-up"><i class="fa-solid fa-caret-up"></i> +5%</span>
+                </div>
+                <div class="kf-box">
+                    <div class="kf-val">1,120</div>
+                    <div class="kf-lbl">صفقة مباعة</div>
+                </div>
+            </div>
+            <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:20px;">بيانات موثوقة من مذكرات المكاتب العقارية المستقلة.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top:0;">
+        <div class="container footer-content">
+            <div class="footer-brand"><div class="logo"><i class="fa-solid fa-house-chimney"></i> عقاراتي</div></div>
+        </div>
+    </footer>
+</body>
+</html>

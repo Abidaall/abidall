@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عەقارە فرۆشراوەکان و نرخەکان - عەقارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background: #F8FAFC;">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-ku.html" class="logo" style="text-decoration:none;"><i class="fa-solid fa-house-chimney"></i> عقاراتي</a>
+            <nav class="nav-links">
+                <a href="index-ku.html">بۆ فرۆشتن</a>
+                <a href="new-projects-ku.html">پڕۆژە نوێیەکان</a>
+                <a href="sold-ku.html" class="active">عەقارە فرۆشراوەکان</a>
+                <a href="agents-ku.html">بریکارەکان</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="sold.html" class="btn btn-outline" style="font-family:'Cairo';">العربية</a>
+                <a href="sold-en.html" class="btn btn-outline" style="font-family:'Inter';">English</a>
+                <a href="login-ku.html" class="btn btn-primary">جوونە ژوورەوە</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 100px 0;">
+        <div style="text-align:center; margin-bottom: 80px;">
+            <h1 style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 20px;">شەفافیەت لە نرخەکانی عێراق</h1>
+            <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; line-height: 1.6;">بزانە دواین عەقارەکان بە چەند فرۆشراون لە گەڕەکەکەی خۆت. ئێمە یارمەتیت دەدەین نرخە ڕاستەقینەکان بزانیت.</p>
+        </div>
+
+        <div style="background: white; padding: 40px; border-radius: 32px; box-shadow: var(--shadow-md); margin-bottom: 60px; border: 1px solid var(--border-color);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="font-weight: 800;">دواین فرۆشراوەکانی هەولێر و بەغدا</h3>
+                <div style="display:flex; gap:10px;">
+                    <select class="btn-outline" style="padding:10px; border-radius:12px; font-family:inherit;" onchange="alert('فلتەرکردنی زانیارییەکان ئەنجامدرا. داتای نوێ پیشان دەدرێت.')">
+                        <option>هەموو جۆرەکان</option>
+                        <option>خانوو</option>
+                        <option>شوقە</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="property-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;">
+                <!-- Sold Record 1: Mansour Villa -->
+                <div class="glass-panel" style="padding: 0; overflow: hidden; position: relative;">
+                    <div style="position: relative;">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600" style="width:100%; height:220px; object-fit:cover; filter: grayscale(80%);">
+                        <div style="position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.7); color:white; padding:8px 15px; border-radius:30px; font-weight:700;">فرۆشرا</div>
+                    </div>
+                    <div style="padding: 25px;">
+                        <h4 style="margin-bottom: 10px;">ڤێلای شاهانە - مەنسور</h4>
+                        <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">
+                            <span><i class="fa-solid fa-calendar"></i> ئازاری ٢٠٢٦</span>
+                            <span><i class="fa-solid fa-maximize"></i> ٤٠٠ م²</span>
+                        </div>
+                        <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 800; font-size: 1.2rem; color: var(--primary);">٧٥٠,٠٠٠,٠٠٠ د.ع</span>
+                            <span style="color:#E63946; font-weight:700;"><i class="fa-solid fa-arrow-trend-down"></i> -٢٪</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sold Record 2: English Village -->
+                <div class="glass-panel" style="padding: 0; overflow: hidden; position: relative;">
+                    <div style="position: relative;">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600" style="width:100%; height:220px; object-fit:cover; filter: grayscale(80%);">
+                        <div style="position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.7); color:white; padding:8px 15px; border-radius:30px; font-weight:700;">فرۆشرا</div>
+                    </div>
+                    <div style="padding: 25px;">
+                        <h4 style="margin-bottom: 10px;">شوقەی مۆدێرن - گوندی ئینگلیزی</h4>
+                        <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">
+                            <span><i class="fa-solid fa-calendar"></i> نیسانی ٢٠٢٦</span>
+                            <span><i class="fa-solid fa-maximize"></i> ١٦٥ م²</span>
+                        </div>
+                        <div style="border-top: 1px solid #eee; padding-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 800; font-size: 1.2rem; color: var(--primary);">٢٢٠,٠٠٠,٠٠٠ د.ع</span>
+                            <span style="color:#2ECC71; font-weight:700;"><i class="fa-solid fa-arrow-trend-up"></i> +٣٪</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background: white; border-top: 1px solid var(--border-color); padding: 60px 0;">
+        <div class="container" style="text-align: center;">
+            <div class="logo" style="margin-bottom: 20px;"><i class="fa-solid fa-house-chimney"></i> عقاراتي</div>
+            <p style="color: var(--text-muted);">هەموو زانیارییەک لێرەیە، بۆ ئەوەی بڕیاری دروست بدەیت.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

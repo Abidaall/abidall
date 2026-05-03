@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Registered Agents - MyEqarat</title>
+    <meta name="description" content="Find top real estate agents in Baghdad, Erbil, and Basra. Verified agents with local expertise.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map JS & CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #F8FAFC; color: var(--text-main); }
+        
+        .agents-hero {
+            background: linear-gradient(135deg, #028090 0%, #015f6b 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .agents-hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 15px; }
+
+        .proximity-banner {
+            max-width: 1000px;
+            margin: -40px auto 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+        }
+
+        .layout-grid { display: grid; grid-template-columns: 1fr 450px; gap: 40px; }
+        
+        .agent-card-v2 {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            display: flex;
+            transition: 0.3s;
+        }
+        .agent-card-v2:hover { border-color: var(--primary); transform: translateX(5px); }
+        .agent-side { width: 150px; position: relative; }
+        .agent-side img { width: 100%; height: 100%; object-fit: cover; }
+        .agent-body { flex: 1; padding: 20px; }
+        .agent-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
+        .distance-badge { background: #F1F5F9; font-size: 0.75rem; padding: 4px 10px; border-radius: 10px; font-weight: 700; color: #475569; }
+
+        #agentMap { height: 600px; border-radius: 24px; border: 1px solid var(--border-color); position: sticky; top: 100px; }
+
+        @media (max-width: 992px) {
+            .layout-grid { grid-template-columns: 1fr; }
+            #agentMap { height: 300px; position: relative; top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-en.html" class="logo"><i class="fa-solid fa-house-chimney"></i> MyEqarat</a>
+            <nav class="nav-links">
+                <a href="index-en.html">For Sale</a>
+                <a href="new-projects-en.html">New Projects</a>
+                <a href="sold-en.html">Real Estate Prices</a>
+                <a href="agents-en.html" class="active">Agents</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="agents.html" class="btn btn-outline" style="font-family:'Cairo';">العربية</a>
+                <a href="agents-ku.html" class="btn btn-outline">کوردی</a>
+                <a href="login-en.html" class="btn btn-primary">Log In</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="agents-hero">
+        <div class="container">
+            <h1>Find Agents Near You</h1>
+            <p>Connect with elite certified real estate agents across all Iraqi provinces.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="proximity-banner">
+            <div>
+                <h3 style="margin-bottom:5px;">Smart Location Service</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem;">Click button to view agents ordered by proximity to your current location.</p>
+            </div>
+            <button class="btn btn-primary" onclick="findNearMeAgents()" style="padding:15px 30px;">
+                <i class="fa-solid fa-location-crosshairs"></i> Find Agents Near Me
+            </button>
+        </div>
+
+        <div class="layout-grid">
+            <div id="agentList">
+                <!-- Loaded via JS -->
+            </div>
+            <div class="map-column">
+                <div id="agentMap"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/agents.js"></script>
+    <script>
+        let map;
+        let markers = [];
+
+        function initMap() {
+            if (typeof L === 'undefined') return;
+            map = L.map('agentMap').setView([33.3150, 44.3921], 11);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; MyEqarat Iraq'
+            }).addTo(map);
+            
+            renderAgents(window.agentData);
+        }
+
+        function renderAgents(data) {
+            const list = document.getElementById('agentList');
+            if (!list) return;
+            list.innerHTML = '';
+            
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+
+            if (data.length === 0) {
+                list.innerHTML = `<div style="text-align:center; padding:50px 20px; background:white; border-radius:24px; border:1px dashed var(--border-color); grid-column:1/-1;">
+                    <i class="fa-solid fa-user-clock" style="font-size:3rem; color:var(--text-muted); margin-bottom:15px;"></i>
+                    <h3>No active agents found</h3>
+                    <p style="color:var(--text-muted);">Newly registered agents will appear here once approved by an administrator.</p>
+                </div>`;
+                return;
+            }
+
+            data.forEach(agent => {
+                const card = document.createElement('div');
+                card.className = 'agent-card-v2';
+                card.innerHTML = `
+                    <div class="agent-side">
+                        <img src="${agent.image}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(agent.name)}'">
+                    </div>
+                    <div class="agent-body">
+                        <div class="agent-name">${agent.name} <i class="fa-solid fa-circle-check" style="color:#028090; font-size:1rem;"></i></div>
+                        <div style="margin-bottom:10px; color:var(--primary); font-weight:700;">${agent.agency}</div>
+                        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:15px;">Specialty: ${agent.specialty}</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div class="distance-badge">${agent.distance ? agent.distance.toFixed(1) + ' km away' : agent.area + ', ' + agent.city}</div>
+                            <button class="btn btn-outline" style="padding:5px 15px; font-size:0.8rem;" onclick="window.open('https://wa.me/${agent.phone}')">Contact</button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+
+                const marker = L.marker([agent.lat, agent.lng]).addTo(map)
+                    .bindPopup(`<b>${agent.name}</b><br>${agent.agency}`);
+                markers.push(marker);
+            });
+        }
+
+        function findNearMeAgents() {
+            if (!navigator.geolocation) return alert('Geolocation not supported.');
+            navigator.geolocation.getCurrentPosition(pos => {
+                const { latitude, longitude } = pos.coords;
+                map.setView([latitude, longitude], 13);
+                const sorted = window.agentData.map(a => ({
+                    ...a,
+                    distance: calculateDistance(latitude, longitude, a.lat, a.lng)
+                })).sort((a, b) => a.distance - b.distance);
+                renderAgents(sorted);
+            });
+        }
+
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2-lat1) * Math.PI / 180;
+            const dLon = (lon2-lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon/2) * Math.sin(dLon/2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        }
+
+        window.addEventListener('DOMContentLoaded', initMap);
+    </script>
+    <script src="js/main.js"></script>
+</body>
+</html>

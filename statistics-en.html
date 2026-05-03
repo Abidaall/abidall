@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Price Index & Stats - MyEqarat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #F5F7F9; }
+        .stats-hero {
+            background: #FFFFFF;
+            padding: 80px 20px 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .stats-hero h1 { font-size: 3rem; color: var(--text-main); margin-bottom: 15px; }
+        .stats-hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin: 0 auto; }
+        
+        .dashboard-grid {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .chart-card h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .chart-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; }
+        
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            height: 250px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .bar {
+            flex: 1;
+            background: var(--primary);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+        .bar-val {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+        
+        .key-figures {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .kf-box {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .kf-val { font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 5px; }
+        .kf-lbl { color: var(--text-muted); font-size: 0.9rem; }
+        .trend-up { color: #2A9D8F; font-size: 0.9rem; font-weight: bold; margin-top: 5px; display: block; }
+
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .key-figures { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-en.html" class="logo" style="text-decoration:none;"><i class="fa-solid fa-house-chimney"></i> MyEqarat</a>
+            <nav class="nav-links">
+                <a href="index-en.html">For Sale</a>
+                <a href="statistics-en.html" class="active">Market Insights</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="statistics.html" class="btn btn-outline" style="font-family:'Cairo', sans-serif;">العربية</a>
+                <a href="login-en.html" class="btn btn-primary">Sign in</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="stats-hero">
+        <div class="container">
+            <span style="background:var(--primary); color:white; padding:5px 15px; border-radius:20px; font-weight:bold; font-size:0.9rem; margin-bottom:15px; display:inline-block;">Exclusive on MyEqarat</span>
+            <h1>Iraqi Real Estate Market Index</h1>
+            <p>Analyze market movements, view average prices by governorate, and track time-to-sale. Data based on thousands of real transactions.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="chart-card">
+            <h3>Average Price per SQM (Land)</h3>
+            <p class="chart-desc">Monitoring residential price evolution in Baghdad over the last 6 months.</p>
+            
+            <div class="bar-chart">
+                <div class="bar" style="height: 60%;"><span class="bar-val">1.2M</span><span class="bar-label">Sep</span></div>
+                <div class="bar" style="height: 65%;"><span class="bar-val">1.3M</span><span class="bar-label">Oct</span></div>
+                <div class="bar" style="height: 70%;"><span class="bar-val">1.4M</span><span class="bar-label">Nov</span></div>
+                <div class="bar" style="height: 68%;"><span class="bar-val">1.35M</span><span class="bar-label">Dec</span></div>
+                <div class="bar" style="height: 80%;"><span class="bar-val">1.6M</span><span class="bar-label">Jan</span></div>
+                <div class="bar" style="height: 90%; background:var(--secondary);"><span class="bar-val">1.8M</span><span class="bar-label">Feb</span></div>
+            </div>
+            
+            <div style="text-align:center; padding-top:20px;">
+                <span class="trend-up"><i class="fa-solid fa-arrow-trend-up"></i> Up 12% since last month</span>
+            </div>
+        </div>
+
+        <div class="chart-card" style="display:flex; flex-direction:column; justify-content:center;">
+            <h3 style="text-align:center;">General Iraq Market Overview (Weekly)</h3>
+            <p class="chart-desc" style="text-align:center;">Updated daily based on sold and listed properties.</p>
+            
+            <div class="key-figures">
+                <div class="kf-box">
+                    <div class="kf-val">12</div>
+                    <div class="kf-lbl">Avg. Days to Sell</div>
+                    <span class="trend-up"><i class="fa-solid fa-caret-down"></i> 2 days faster</span>
+                </div>
+                <div class="kf-box">
+                    <div class="kf-val">3,450</div>
+                    <div class="kf-lbl">New Listings</div>
+                    <span class="trend-up"><i class="fa-solid fa-caret-up"></i> +5%</span>
+                </div>
+                <div class="kf-box">
+                    <div class="kf-val">1,120</div>
+                    <div class="kf-lbl">Properties Sold (Sålda)</div>
+                </div>
+            </div>
+            <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:20px;">Trusted data from independent real estate offices.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand"><div class="logo"><i class="fa-solid fa-house-chimney"></i> MyEqarat</div></div>
+        </div>
+    </footer>
+</body>
+</html>

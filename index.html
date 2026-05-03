@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عقاراتي العراق - بيع وشراء الفلل والشقق | عقارات MyEqarat</title>
+    <meta name="description" content="ابحث عن أفضل العقارات في العراق. شقق للبيع في بغداد، فلل في أربيل، وعقارات تجارية في البصرة. المنصة رقم ١ للباحثين عن منازل وعقارات في المنصور، حي الجامعة، وإمباير وورلد.">
+    <meta name="keywords" content="عقارات العراق, شقق للبيع في بغداد, بيوت للبيع في اربيل, عقارات المنصور, اسعار العقارات في العراق, عقارات, شراء منزل في العراق, عقارات البصرة, السليمانية">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Open Graph for Social / SEO -->
+    <meta property="og:title" content="عقارات - المنصة الرائدة لعقارات العراق">
+    <meta property="og:description" content="اكتشف عقارك المثالي في بغداد، أربيل وجميع محافظات العراق مع عقارات.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1548332157-e6129841029c?auto=format&fit=crop&w=1200">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css?v=2026_04_25_v1">
+    <style>
+        body { font-family: 'Cairo', 'Inter', sans-serif; background: #F8FAFC; color: var(--text-main); }
+
+        /* Premium Hero Section */
+        .hero-v2 {
+            height: 650px;
+            background: linear-gradient(135deg, rgba(2, 128, 144, 0.7) 0%, rgba(43, 45, 66, 0.5) 100%), 
+                        url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-v2 h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; }
+        .hero-v2 p { font-size: 1.3rem; opacity: 0.9; margin-bottom: 40px; }
+
+        .search-container-v2 {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 950px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .region-pills {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 8px 18px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .pill:hover, .pill.active { background: white; color: var(--primary); }
+
+        .search-bar-v2 {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 8px;
+            gap: 10px;
+        }
+
+        .search-bar-v2 input {
+            flex: 1;
+            border: none;
+            padding: 0 25px;
+            font-size: 1.1rem;
+            outline: none;
+            color: #333;
+        }
+
+        .btn-search-v2 {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-search-v2:hover { background: var(--secondary-hover); transform: scale(1.02); }
+
+        /* Market Data Widget */
+        .market-widget {
+            display: flex;
+            background: white;
+            padding: 15px 30px;
+            border-radius: 40px;
+            box-shadow: var(--shadow-sm);
+            gap: 30px;
+            margin: -35px auto 50px;
+            width: fit-content;
+            position: relative;
+            z-index: 10;
+            border: 1px solid var(--border-color);
+        }
+
+        .market-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 700; }
+        
+        /* Neighborhood Cards */
+        .neighborhood-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .n-card {
+            height: 200px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .n-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+
+        .n-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+        .n-title { position: relative; z-index: 1; font-weight: 700; font-size: 1.2rem; }
+
+        @media (max-width: 992px) {
+            .hero-v2 h1 { font-size: 2.2rem; }
+            .neighborhood-grid { grid-template-columns: 1fr 1fr; }
+            .market-widget { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney"></i> عقاراتي</a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">للبيع</a>
+                <a href="new-projects.html">مشاريع جديدة</a>
+                <a href="sold.html">أسعار العقارات</a>
+                <a href="agents.html">الوكلاء</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="index-en.html" class="btn btn-outline" style="font-family:'Inter';">English</a>
+                <a href="index-ku.html" class="btn btn-outline">کوردی</a>
+                <div class="agent-avatar" style="width:40px; height:40px; cursor:pointer;" onclick="location.href='profile.html'">ع</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-v2">
+        <div class="search-container-v2">
+            <h1>دليلك الذكي، بمعلومات محلية</h1>
+            <p>رحلتك نحو منزلك الجديد تبدأ هنا في العراق.</p>
+            
+            <div class="region-pills">
+                <div class="pill active">جميع المناطق</div>
+                <div class="pill">أربيل</div>
+                <div class="pill">بغداد (المنصور)</div>
+                <div class="pill">السليمانية</div>
+                <div class="pill">دهوك</div>
+                <div class="pill">البصرة</div>
+            </div>
+
+            <div class="search-bar-v2">
+                <input type="text" placeholder="ابحث عن منطقة، مشروع، أو اسم شارع...">
+                <button class="btn-search-v2">ابحث في ١٥٠ ألف+ عقار</button>
+            </div>
+            
+            <div style="margin-top:20px;">
+                <button class="btn" style="background:linear-gradient(135deg, #FF6B6B 0%, #E36414 100%); color:white; border:none; padding:12px 30px; border-radius:15px; font-weight:800; cursor:pointer; box-shadow:0 10px 20px rgba(227, 100, 20, 0.3);" onclick="startMatchingWizard()">
+                    <i class="fa-solid fa-sparkles"></i> جد لي منزلاً (المطابقة الذكية)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="market-widget">
+        <div class="market-item">
+            <span>مؤشر العقارات</span>
+            <span style="color:#2E7D32;"><i class="fa-solid fa-caret-up"></i> +٢.٤٪</span>
+        </div>
+        <div class="market-item">
+            <span>متوسط المتر (بغداد)</span>
+            <span style="color:#2E7D32;"><i class="fa-solid fa-caret-up"></i> ١.٥M د.ع</span>
+        </div>
+        <div class="market-item">
+            <span>الطلب في أربيل</span>
+            <span style="color:#028090;">مرتفع جداً</span>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="section-header">
+            <h2>استكشف الأحياء الأكثر رواجاً</h2>
+            <a href="#propertyGrid" style="color:var(--primary); font-weight:700;">عرض الكل</a>
+        </section>
+
+        <div class="neighborhood-grid">
+            <div class="n-card" data-city="basra" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sayyab_statue_in_Basra.jpg/800px-Sayyab_statue_in_Basra.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">البصرة</span>
+            </div>
+            <div class="n-card" data-city="baghdad" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Al-Shaheed_Monument.jpg/800px-Al-Shaheed_Monument.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">بغداد</span>
+            </div>
+            <div class="n-card" data-city="erbil" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Erbil_Citadel_Hawler.jpg/800px-Erbil_Citadel_Hawler.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">أربيل</span>
+            </div>
+            <div class="n-card" data-city="sulaymaniyah" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Grand_Millennium_Hotel_Sulaymaniyah.jpg/800px-Grand_Millennium_Hotel_Sulaymaniyah.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">السليمانية</span>
+            </div>
+        </div>
+
+        <div class="list-map-layout" style="display: grid; grid-template-columns: 1fr 450px; gap: 40px;">
+            <div class="list-column">
+                <div class="section-header" style="margin-bottom: 20px;">
+                    <h3>أحدث العقارات المختارة</h3>
+                </div>
+                
+                <!-- Secondary Filter Bar -->
+                <div class="advanced-filters" style="display:flex; gap:10px; margin-bottom:30px; overflow-x:auto; padding-bottom:10px;">
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">نوع العقار</option>
+                        <option value="House">منزل / فيلا</option>
+                        <option value="Apartment">شقة</option>
+                        <option value="Land">زەوی / أرض</option>
+                    </select>
+                    <select id="bedroomFilter" class="filter-select">
+                        <option value="">الغرف</option>
+                        <option value="1">١+ غرف</option>
+                        <option value="2">٢+ غرف</option>
+                        <option value="3">٣+ غرف</option>
+                        <option value="4">٤+ غرف</option>
+                    </select>
+                    <select id="priceMinFilter" class="filter-select">
+                        <option value="">السعر الأدنى</option>
+                        <option value="50000">$٥٠,٠٠٠</option>
+                        <option value="100000">$١٠٠,٠٠٠</option>
+                        <option value="250000">$٢٥٠,٠٠٠</option>
+                    </select>
+                    <select id="priceMaxFilter" class="filter-select">
+                        <option value="">السعر الأعلى</option>
+                        <option value="200000">$٢٠٠,٠٠٠</option>
+                        <option value="500000">$٥٠٠,٠٠٠</option>
+                        <option value="1000000">$١,٠٠٠,٠٠٠+</option>
+                    </select>
+                </div>
+                <style>
+                    .filter-select { padding:10px 15px; border-radius:12px; border:1px solid var(--border-color); font-family:inherit; font-weight:700; outline:none; cursor:pointer; }
+                    .filter-select:focus { border-color:var(--primary); }
+                </style>
+
+                <div class="property-grid" id="propertyGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                    <!-- Loaded from properties.js -->
+                </div>
+                <button class="btn btn-outline" style="width:100%; margin-top:30px; padding:15px; border-radius:12px; font-weight:700;">عرض المزيد من العقارات</button>
+            </div>
+
+            <div class="map-column" style="position: sticky; top: 100px; height: calc(100vh - 120px);">
+                <div style="background: white; border-radius: 20px; border: 1px solid var(--border-color); height: 100%; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div id="map" style="width: 100%; height: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <section class="seo-content-section" style="margin: 80px 0; padding: 60px; background: white; border-radius: 32px; border: 1px solid var(--border-color);">
+            <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 25px;">دليلك الشامل لعقارات العراق</h2>
+            <div style="column-count: 2; column-gap: 40px; line-height: 1.8; color: var(--text-muted); font-size: 1.05rem;">
+                <p>تعتبر <b>عقارات العراق</b> سوقاً حيوياً ومتنامياً، وتعد منصة <b>عقارات</b> الباب الأول للوصول إلى أفضل الفرص الاستثمارية والسكنية. سواء كنت تبحث عن <b>شقق للبيع في بغداد</b> وتحديداً في مناطق راقية مثل <b>حي المنصور</b> أو <b>اليرموك</b>، فإننا نوفر لك قاعدة بيانات محدثة يومياً. سوق العقارات في بغداد يشهد ارتفاعاً في الطلب على العقارات السكنية الحديثة، ونحن نضمن لك الوصول إلى وكلاء معتمدين وموثوقين.</p>
+                <p style="margin-top: 20px;">أما في <b>أربيل</b>، فيبرز مشروع <b>إمباير وورلد</b> و <b>القرية الإنجليزية</b> كأهم الوجهات للباحثين عن الرفاهية والأمان. منصتنا تساعدك في مقارنة <b>أسعار المنازل في أربيل</b> والسليمانية، مع توفير تحليلات دقيقة للسوق للباحثين عن الاستثمار طويل الأمد. لا يقتصر دورنا على العرض فقط، بل نقوم بتوفير <b>تقييم عقاري</b> مبني على بيانات حقيقية لضمان عدم دفع مبالغ زائدة.</p>
+                <p style="margin-top: 20px;">للباحثين عن <b>عقارات في البصرة</b>، نغطي أهم المناطق من حي الجزائر إلى مجمعات السكن الاستثماري الجديدة. عقارات ليست مجرد موقع إعلانات، بل هي محرك بحث ذكي يستخدم الذكاء الاصطناعي للمطابقة بين المشتري والبائع بأسرع وقت ممكن. نحن نلتزم بتوفير الشفافية الكاملة في <b>أسعار العقارات في العراق</b> لعام ٢٠٢٦.</p>
+            </div>
+        </section>
+        <!-- Testimonials -->
+        <section class="section-header" style="margin-top: 80px;">
+            <h2>Trust the Experts</h2>
+            <p style="color: var(--text-muted);">What our community says about MyEqarat</p>
+        </section>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 80px;">
+            <div style="background: white; padding: 40px; border-radius: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+                <div style="color: #FFD700; margin-bottom: 15px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p style="font-style: italic; color: #4A5568; margin-bottom: 20px;">"Found my dream villa in Mansour within 3 days. The AI matching agent is a game-changer!"</p>
+                <div style="font-weight: 800;">- Ahmed Al-Baghdadi</div>
+            </div>
+            <div style="background: white; padding: 40px; border-radius: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+                <div style="color: #FFD700; margin-bottom: 15px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p style="font-style: italic; color: #4A5568; margin-bottom: 20px;">"As an agent, the lead generation on MyEqarat is 3x higher than other platforms in Erbil."</p>
+                <div style="font-weight: 800;">- Sara Real Estate</div>
+            </div>
+            <div style="background: white; padding: 40px; border-radius: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+                <div style="color: #FFD700; margin-bottom: 15px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p style="font-style: italic; color: #4A5568; margin-bottom: 20px;">"The currency switcher (IQD/USD) makes it so easy to compare prices for international investors."</p>
+                <div style="font-weight: 800;">- John D. (Investor)</div>
+            </div>
+        </div>
+
+        <div id="compareBar" style="position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: white; padding: 15px 30px; border-radius: 50px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); display: none; align-items: center; gap: 20px; z-index: 1000;">
+            <div id="compareCount" style="font-weight: 800; color: var(--primary);">2 Properties Selected</div>
+            <button class="btn btn-primary" style="padding: 10px 25px; border-radius: 30px;">Compare Side-by-Side</button>
+            <i class="fa-solid fa-times" style="cursor: pointer;" onclick="clearCompare()"></i>
+        </div>
+    </main>
+
+    <footer style="padding: 80px 0 40px; background: #fff; border-top: 1px solid var(--border-color);">
+        <div class="container" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;">
+            <div>
+                <div class="logo"><i class="fa-solid fa-house-chimney"></i> عقاراتي</div>
+                <p style="color: var(--text-muted); margin-top: 20px;">المنصة الأولى للعقارات في العراق. نحن نجعل البحث سهلاً لتركز أنت على اختيار منزلك الجديد.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">روابط سريعة</h4>
+                <ul style="list-style: none; padding: 0; line-height: 2; color: var(--text-muted);">
+                    <li><a href="index.html" style="text-decoration:none; color:inherit;">ابحث عن عقار</a></li>
+
+                    <li><a href="agents.html" style="text-decoration:none; color:inherit;">بوابة الوكلاء المعتمدين</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">تواصل معنا</h4>
+                <p style="color: var(--text-muted); line-height: 1.5;">بغداد، المنصور<br>info@myeqarat.iq</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/properties.js?v=2026_04_25_v1"></script>
+    <script src="js/main.js?v=2026_04_25_v1"></script>
+</body>
+</html>

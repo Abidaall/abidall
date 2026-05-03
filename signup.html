@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - عقارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/geo.js"></script>
+    <style>
+        body { background: #F8FAFC; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Cairo', sans-serif; }
+        .login-card { background: white; padding: 40px; border-radius: 24px; box-shadow: var(--shadow-lg); width: 100%; max-width: 450px; border: 1px solid var(--border-color); }
+        .login-card h1 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .input-wrap { margin-bottom: 20px; }
+        .input-wrap label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .input-wrap input, .input-wrap select { width: 100%; padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border-color); background: #F9FAFB; font-family: inherit; outline: none; transition: var(--transition); }
+        .btn-login { width: 100%; padding: 15px; border-radius: 12px; background: var(--primary); color: white; border: none; font-weight: 700; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div style="text-align:center; margin-bottom: 30px;"><div class="logo" style="justify-content:center; font-size: 2rem;"><i class="fa-solid fa-house-chimney"></i> عقاراتي</div></div>
+        <h1>انضم إلى عقارات</h1>
+        <p>ابدأ رحلتك للعثور على منزلك المثالي في العراق.</p>
+        <form id="signupForm">
+            <div class="input-row">
+                <div class="input-wrap"><label>الاسم الأول</label><input type="text" id="signupFirstName" placeholder="أحمد" required></div>
+                <div class="input-wrap"><label>اسم العائلة</label><input type="text" id="signupLastName" placeholder="محمد" required></div>
+            </div>
+            <div class="input-wrap"><label>البريد الإلكتروني</label><input type="email" id="signupEmail" placeholder="name@company.com" required></div>
+            <div class="input-wrap">
+                <label>أنا...</label>
+                <select id="roleSelect" required onchange="toggleAgentFields()">
+                    <option value="user">باحث عن منزل (مشتري/مستأجر)</option>
+                    <option value="agent">وكيل عقاري / مكتب</option>
+                    <option value="owner">مالك عقار</option>
+                </select>
+            </div>
+            <div id="agencyNameWrap" style="display:none; margin-bottom:20px;">
+                <label>اسم المكتب أو الوكالة</label>
+                <input type="text" id="agencyInput" placeholder="شركة الرافدين للعقارات">
+            </div>
+            <div id="agentGeoFields" style="display:none; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:20px;">
+                <div class="input-wrap">
+                    <label>المحافظة</label>
+                    <select id="govSelect" onchange="updateDistricts()"></select>
+                </div>
+                <div class="input-wrap">
+                    <label>المنطقة</label>
+                    <select id="distSelect"></select>
+                </div>
+            </div>
+            <div class="input-row"><div class="input-wrap"><label>كلمة المرور</label><input type="password" placeholder="••••••••" required></div><div class="input-wrap"><label>تأكيد كلمة المرور</label><input type="password" placeholder="••••••••" required></div></div>
+            <button type="submit" class="btn-login">إنشاء حساب</button>
+        </form>
+        <p style="margin-top:30px; text-align:center; font-size:0.9rem;">لديك حساب بالفعل؟ <a href="login.html" style="color:var(--primary); font-weight:700;">تسجيل الدخول</a></p>
+    </div>
+
+    <script>
+        // Init Geo
+        const gSel = document.getElementById('govSelect');
+        if (gSel) {
+            IRAQ_GEO.governorates.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.id; opt.textContent = g.name.ar;
+                gSel.appendChild(opt);
+            });
+        }
+
+        function updateDistricts() {
+            const dSel = document.getElementById('distSelect');
+            dSel.innerHTML = '<option value="">اختر المنطقة</option>';
+            const selected = document.getElementById('govSelect').value;
+            if (IRAQ_GEO.districts[selected]) {
+                IRAQ_GEO.districts[selected].forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d.id; opt.textContent = d.name.ar;
+                    dSel.appendChild(opt);
+                });
+            }
+        }
+
+        function toggleAgentFields() {
+            const role = document.getElementById('roleSelect').value;
+            document.getElementById('agentGeoFields').style.display = (role === 'agent') ? 'grid' : 'none';
+            document.getElementById('agencyNameWrap').style.display = (role === 'agent') ? 'block' : 'none';
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value;
+            const firstName = document.getElementById('signupFirstName').value;
+            const lastName = document.getElementById('signupLastName').value;
+            const fullName = `${firstName} ${lastName}`;
+            const role = document.getElementById('roleSelect').value;
+            const govId = document.getElementById('govSelect').value;
+            const distId = document.getElementById('distSelect').value;
+
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            if (users.some(u => u.email === email)) { alert('البريد الإلكتروني مسجل مسبقاً'); return; }
+
+            const newUser = { 
+                email, 
+                name: fullName, 
+                role: role, 
+                office: role === 'agent' ? document.getElementById('agencyInput').value : '',
+                status: role === 'agent' ? 'pending' : 'active', 
+                governorate: role === 'agent' ? govId : '',
+                district: role === 'agent' ? distId : '',
+                createdAt: new Date().toISOString() 
+            };
+            users.push(newUser);
+            localStorage.setItem('myeqarat_users', JSON.stringify(users));
+            alert(role === 'agent' ? 'شكراً لانضمامك! كوكيل، حسابك قيد المراجعة حالياً.' : 'تم إنشاء الحساب بنجاح!');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>TEST DASHBOARDS</h1>
+    <button id="btnAgent" style="padding:20px; font-size:20px;">GO TO AGENT DASHBOARD</button>
+    <button id="btnUser" style="padding:20px; font-size:20px;">GO TO USER DASHBOARD</button>
+
+    <script>
+        document.getElementById('btnAgent').onclick = () => {
+            localStorage.setItem('currentUser', JSON.stringify({
+                email: 'testagent@myeqarat.iq',
+                role: 'agent',
+                status: 'active',
+                name: 'Elite Agent',
+                agency: 'Empire World Real Estate'
+            }));
+            window.location.href = 'profile-en.html';
+        };
+
+        document.getElementById('btnUser').onclick = () => {
+            localStorage.setItem('currentUser', JSON.stringify({
+                email: 'testuser@gmail.com',
+                role: 'user',
+                status: 'active',
+                name: 'Normal Buyer'
+            }));
+            window.location.href = 'profile-en.html';
+        };
+    </script>
+</body>
+</html>

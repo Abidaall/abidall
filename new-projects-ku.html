@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پڕۆژە نوێیەکان و کۆمەڵگە نیشتەجێبوونەکان - عەقارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .nyprod-hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: white; padding: 100px 20px; text-align: center;
+        }
+        .nyprod-hero h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .nyprod-hero p { font-size: 1.3rem; max-width: 800px; margin: 0 auto 40px; }
+        
+        .project-card {
+            display: flex; background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow-md); margin-bottom: 40px; border: 1px solid var(--border-color); transition: 0.3s;
+        }
+        .project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .project-img-wrapper { width: 45%; position: relative; }
+        .project-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .project-status {
+            position: absolute; top: 20px; left: 20px; background: var(--secondary);
+            color: white; padding: 8px 15px; border-radius: 8px; font-weight: bold;
+        }
+        
+        .project-info { padding: 40px; width: 55%; display: flex; flex-direction: column; justify-content: center; }
+        .project-dev { color: var(--text-muted); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .project-info h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 15px; }
+        .project-desc { color: var(--text-muted); font-size: 1.1rem; line-height: 1.7; margin-bottom: 25px; }
+        
+        .project-stats { display: flex; gap: 40px; margin-bottom: 30px; }
+        .p-stat h5 { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px; }
+        .p-stat span { font-size: 1.2rem; font-weight: bold; color: var(--text-main); }
+        
+        @media (max-width: 900px) {
+            .project-card { flex-direction: column; }
+            .project-img-wrapper { width: 100%; height: 250px; }
+            .project-info { width: 100%; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-ku.html" class="logo" style="text-decoration:none;"><i class="fa-solid fa-house-chimney"></i> عقاراتي</a>
+            <nav class="nav-links">
+                <a href="index-ku.html">بۆ فرۆشتن</a>
+                <a href="new-projects-ku.html" class="active">پڕۆژە نوێیەکان</a>
+                <a href="agents-ku.html">بریکارەکان</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="new-projects.html" class="btn btn-outline" style="font-family:'Cairo';">العربية</a>
+                <a href="new-projects-en.html" class="btn btn-outline" style="font-family:'Inter';">English</a>
+                <a href="login-ku.html" class="btn btn-primary">جوونە ژوورەوە</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="nyprod-hero">
+        <div class="container">
+            <h1>نوێترین پڕۆژە نیشتەجێبوونەکان دۆزەرەوە</h1>
+            <p>گەڕان بۆ ئۆتۆمبێل، شوقە یان ڤێلای نوێ لە باشترین کۆمپانیاکانی وەبەرهێنان لە عێراق و کوردستان.</p>
+            
+            <div class="search-box glass-panel" style="max-width: 600px; margin: 0 auto; display: flex; background: rgba(255,255,255,0.2); backdrop-filter: blur(20px); border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); padding: 5px;">
+                <input type="text" placeholder="ناوی پڕۆژە یان شار بنووسە..." style="flex:1; padding:15px 25px; border:none; outline:none; font-family:inherit; font-size:1.1rem; background:transparent; color:white;">
+                <button class="btn btn-primary" style="border-radius:50px; padding: 0 30px;" onclick="alert('گەڕان لە پڕۆژەکان ئەنجامدرا. پەیوەندی بە داتابەیسی کۆمپانیاکانەوە دەکرێت...')">گەڕان</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 80px 0;">
+        <!-- Project 1: Baghdad Gate -->
+        <div class="project-card">
+            <div class="project-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800" alt="پڕۆژەی بوابە عێراق">
+                <div class="project-status">قۆناغی کۆتایی</div>
+            </div>
+            <div class="project-info">
+                <div class="project-dev">پەرەپێدەر: کۆمپانیای ئەمواج نێودەوڵەتی</div>
+                <h2>بوابە عێراق (Iraq Gate Baghdad)</h2>
+                <p class="project-desc">پڕۆژەی بوابە عێراق یەکێکە لە گەورەترین پڕۆژەکانی نیشتەجێبوون لە بەغدا، لە ناوەندی مەنسوورە و بە دیزاینێکی جیهانی دروستکراوە.</p>
+                <div class="project-stats">
+                    <div class="p-stat"><h5>نرخەکان دەستپێدەکەن لە</h5><span>٤٨٠,٠٠٠,٠٠٠ د.ع</span></div>
+                    <div class="p-stat"><h5>ڕووبەرەکان</h5><span>٢٣٠ - ٢٥٠ م²</span></div>
+                    <div class="p-stat"><h5>بارودۆخ</h5><span>قۆناغی کۆتایی</span></div>
+                </div>
+                <div>
+                    <button class="btn btn-primary" style="padding: 12px 30px; font-size:1.1rem;" onclick="alert('ڕەوانەکردن بۆ لیستی یەکە بەردەستەکان...')">بینینی یەکەکان</button>
+                    <button class="btn btn-outline" style="padding: 12px 30px; font-size:1.1rem; margin-right:10px;" onclick="alert('داواکاری زانیاری نێردرا بۆ کۆمپانیای پەرەپێدەر.')">داواکردنی زانیاری</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project 2: Empire World -->
+        <div class="project-card">
+            <div class="project-img-wrapper">
+                <img src="https://images.unsplash.com/photo-1460317442991-0ec239b6320b?auto=format&fit=crop&w=800" alt="ئیمپایەر وۆرڵد هەولێر">
+                <div class="project-status" style="background:#2A9D8F;">تسلیمی دەستبەجێ</div>
+            </div>
+            <div class="project-info">
+                <div class="project-dev">پەرەپێدەر: گروپی فالکۆن (Falcon Group)</div>
+                <h2>ئیمپایەر وۆرڵد - هەولێر</h2>
+                <p class="project-desc">کۆمەڵگەی ئیمپایەر وۆرڵد ناوازەترین پڕۆژەی هەولێرە بۆ ژیانێکی شاهانە و وەبەرهێنانێکی پارێزراو.</p>
+                <div class="project-stats">
+                    <div class="p-stat"><h5>نرخەکان دەستپێدەکەن لە</h5><span>١٤٥,٠٠٠,٠٠٠ د.ع</span></div>
+                    <div class="p-stat"><h5>یەکەکان</h5><span>١٢ باڵی نیشتەجێبوون</span></div>
+                    <div class="p-stat"><h5>شوێن</h5><span>چوارگۆشەی زێڕین، هەولێر</span></div>
+                </div>
+                <div>
+                    <button class="btn btn-primary" style="padding: 12px 30px; font-size:1.1rem;" onclick="alert('لیستی نرخەکان دادەبەزێندرێت...')">لیستی نرخەکان</button>
+                    <button class="btn btn-outline" style="padding: 12px 30px; font-size:1.1rem; margin-right:10px;" onclick="alert('پەیوەندی بە ئۆفیسی فرۆشتنەوە دەکرێت...')"><i class="fa-solid fa-phone"></i> پەیوەندی بە سەنتەری فرۆشتن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="padding: 80px 0; background: white; border-top: 1px solid var(--border-color);">
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="logo"><i class="fa-solid fa-house-chimney"></i> عقاراتي</div>
+            <p style="color:var(--text-muted);">پێشەنگ بۆ دۆزینەوەی ماڵە نوێیەکەت.</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyEqarat Super Admin - Platform Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #F4F7FE; display: flex; min-height: 100vh; font-family: 'Inter', sans-serif; color: #1B2559; margin: 0; }
+        .admin-sidebar { width: 280px; background: #FFF; padding: 40px 25px; display: flex; flex-direction: column; box-shadow: 20px 0 40px rgba(0,0,0,0.02); height: 100vh; position: sticky; top: 0; }
+        .admin-sidebar .logo { font-size: 1.5rem; font-weight: 800; color: #028090; margin-bottom: 60px; display: flex; align-items: center; gap: 10px; }
+        .side-nav { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .side-btn { padding: 16px 20px; border-radius: 16px; display: flex; align-items: center; gap: 15px; cursor: pointer; color: #A3AED0; font-weight: 700; transition: 0.3s; border: none; background: none; width: 100%; text-align: left; }
+        .side-btn:hover, .side-btn.active { background: #F4F7FE; color: #028090; }
+        .admin-main { flex: 1; padding: 40px; overflow-y: auto; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 25px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 15px; }
+        .stat-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: #F4F7FE; color: #028090; }
+        .glass-card { background: white; border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.02); margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { text-align: left; padding: 15px; border-bottom: 2px solid #F4F7FE; color: #A3AED0; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #F4F7FE; font-weight: 600; font-size: 0.95rem; }
+        #adminGuard { position: fixed; inset: 0; background: white; z-index: 99999; display: flex; align-items: center; justify-content: center; }
+        .login-box { text-align: center; max-width: 400px; width: 100%; padding: 40px; }
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; }
+        .badge-pending { background: #FEF3C7; color: #92400E; }
+    </style>
+</head>
+<body>
+    <div id="adminGuard">
+        <div class="login-box">
+            <h2>MyEqarat Control Center</h2>
+            <input type="password" id="adminKey" placeholder="Security Key (myeqarat2026)" style="width:100%; padding:15px; border-radius:12px; border:1px solid #eee; margin-top:20px; text-align:center;">
+            <button onclick="checkKey()" style="width:100%; margin-top:15px; padding:15px; border-radius:12px; background:#028090; color:white; border:none; font-weight:700;">Authorize Access</button>
+        </div>
+    </div>
+    <aside class="admin-sidebar">
+        <div class="logo"><i class="fa-solid fa-house-lock"></i> MYEQARAT ADMIN</div>
+        <nav class="side-nav">
+            <button class="side-btn active" data-tab="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+            <button class="side-btn" data-tab="agents"><i class="fa-solid fa-user-tie"></i> Agents Queue</button>
+            <button class="side-btn" data-tab="users"><i class="fa-solid fa-users"></i> All Users</button>
+            <button class="side-btn" data-tab="settings"><i class="fa-solid fa-gears"></i> Settings</button>
+        </nav>
+        <button class="side-btn" style="color:#D6293E;" onclick="location.href='index.html'"><i class="fa-solid fa-right-from-bracket"></i> Exit</button>
+    </aside>
+    <main class="admin-main">
+        <div class="stat-grid" id="statsArea">
+            <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></div><div><h4 style="margin:0; color:#A3AED0;">MRR</h4><div id="mrrVal" style="font-size:1.5rem; font-weight:800;">$0</div></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><h4 style="margin:0; color:#A3AED0;">Users</h4><div id="userTotal" style="font-size:1.5rem; font-weight:800;">0</div></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><h4 style="margin:0; color:#A3AED0;">Pending</h4><div id="pendingCount" style="font-size:1.5rem; font-weight:800;">0</div></div></div>
+        </div>
+        <div id="overview" class="tab-content active">
+            <div class="glass-card"><h3>System Pulse</h3><div id="logs"><p>🟢 Platform secure and active.</p></div></div>
+        </div>
+        <div id="agents" class="tab-content">
+            <div class="glass-card">
+                <h3>Vetting Queue</h3>
+                <table>
+                    <thead><tr><th>Professional Name</th><th>Email</th><th>Status</th><th>Verification</th></tr></thead>
+                    <tbody id="agentQueueBody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div id="users" class="tab-content">
+            <div class="glass-card"><h3>User Management</h3><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody id="allUsersBody"></tbody></table></div>
+        </div>
+        <div id="settings" class="tab-content"><div class="glass-card"><h3>Configuration</h3><p>System localized to Iraq Timezone (GMT+3)</p></div></div>
+    </main>
+    <script>
+        function checkKey() {
+            if (document.getElementById('adminKey').value === 'myeqarat2026') {
+                document.getElementById('adminGuard').style.display = 'none';
+                localStorage.setItem('admin_access', 'true');
+                refreshData();
+            } else { alert('Access Denied'); }
+        }
+        if (localStorage.getItem('admin_access') === 'true') { document.getElementById('adminGuard').style.display = 'none'; }
+
+        document.querySelectorAll('.side-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+                refreshData(); // Always refresh when switching tabs
+            });
+        });
+
+        function refreshData() {
+            let users = JSON.parse(localStorage.getItem('myeqarat_users') || 'null');
+            if (users === null) {
+                users = [
+                    { name: 'Sarmad Real Estate', email: 'sarmad@myeqarat.iq', role: 'agent', status: 'pending', createdAt: new Date().toISOString() },
+                    { name: 'Modern Homes Erbil', email: 'erbil@modern.iq', role: 'agent', status: 'pending', createdAt: new Date().toISOString() }
+                ];
+                localStorage.setItem('myeqarat_users', JSON.stringify(users));
+            }
+
+            const agentQueue = users.filter(u => u.role === 'agent' && u.status === 'pending');
+            const activeAgents = users.filter(u => u.role === 'agent' && u.status === 'active');
+            
+            document.getElementById('mrrVal').textContent = `$${activeAgents.length * 89}`;
+            document.getElementById('userTotal').textContent = users.length;
+            document.getElementById('pendingCount').textContent = agentQueue.length;
+
+            const qBody = document.getElementById('agentQueueBody');
+            qBody.innerHTML = '';
+            agentQueue.forEach(u => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><b>${u.name}</b></td>
+                    <td>${u.email}</td>
+                    <td><span class="badge badge-pending">PENDING</span></td>
+                    <td><button onclick="activate('${u.email}')" style="background:#028090; color:white; border:none; padding:10px 20px; border-radius:10px; cursor:pointer; font-weight:700;">ACTIVATE AGENT</button></td>
+                `;
+                qBody.appendChild(tr);
+            });
+
+            const uBody = document.getElementById('allUsersBody');
+            uBody.innerHTML = '';
+            users.forEach(u => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${u.name}</td>
+                    <td>${u.email}</td>
+                    <td>${u.role}</td>
+                    <td><span class="badge ${u.status === 'banned' ? 'badge-suspended' : (u.status === 'active' ? 'badge-active' : 'badge-pending')}" style="background:${u.status === 'banned' ? '#DC2626' : (u.status === 'active' ? '#10B981' : '#F59E0B')}; color:white; padding:5px 10px; border-radius:8px; font-size:0.75rem; font-weight:bold;">${u.status.toUpperCase()}</span></td>
+                    <td style="display:flex; gap:10px;">
+                        ${u.status !== 'banned' ? `<button onclick="banUser('${u.email}')" style="background:#EF4444; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;"><i class="fa-solid fa-ban"></i> Block</button>` : `<button onclick="activate('${u.email}')" style="background:#10B981; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;"><i class="fa-solid fa-check"></i> Unblock</button>`}
+                        <button onclick="deleteUser('${u.email}')" style="background:#1E293B; color:white; border:none; padding:5px 10px; border-radius:5px; cursor:pointer;"><i class="fa-solid fa-trash"></i> Delete</button>
+                    </td>
+                `;
+                uBody.appendChild(tr);
+            });
+        }
+
+        window.activate = function(email) {
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            const idx = users.findIndex(u => u.email === email);
+            if (idx !== -1) {
+                users[idx].status = 'active';
+                localStorage.setItem('myeqarat_users', JSON.stringify(users));
+                refreshData();
+                alert('Account activated and profile unlocked!');
+            }
+        };
+
+        window.banUser = function(email) {
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            const idx = users.findIndex(u => u.email === email);
+            if (idx !== -1) {
+                users[idx].status = 'banned';
+                localStorage.setItem('myeqarat_users', JSON.stringify(users));
+                refreshData();
+                alert('Account has been suspended. They can no longer post properties.');
+            }
+        };
+
+        window.deleteUser = function(email) {
+            if (!confirm('Are you sure you want to completely delete this account?')) return;
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            const newUsers = users.filter(u => u.email !== email);
+            localStorage.setItem('myeqarat_users', JSON.stringify(newUsers));
+            refreshData();
+        };
+
+        refreshData();
+    </script>
+</body>
+</html>

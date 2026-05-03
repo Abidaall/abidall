@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل مكتب عقاري - عقارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/geo.js"></script>
+</head>
+<body style="font-family:'Cairo'; background:#F5F7F9;">
+    <div class="container" style="max-width:600px; margin:80px auto; background:white; padding:50px; border-radius:24px; box-shadow:0 15px 40px rgba(0,0,0,0.05);">
+        <h2 style="font-weight:800; margin-bottom:10px;">تسجيل مكتب عقاري</h2>
+        <p style="color:#64748B; margin-bottom:30px;">الحسابات المهنية تتطلب تدقيقاً يدوياً قبل التفعيل.</p>
+        <div class="input-wrap" style="margin-bottom:20px;">
+            <label style="font-weight:700;">اسم المكتب</label>
+            <input type="text" id="officeName" class="btn-outline" style="width:100%; border-radius:12px; margin-top:5px; text-align:right;">
+        </div>
+        <div class="input-wrap" style="margin-bottom:20px;">
+            <label style="font-weight:700;">البريد الإلكتروني للعمل</label>
+            <input type="email" id="officeEmail" class="btn-outline" style="width:100%; border-radius:12px; margin-top:5px; text-align:right; direction:ltr;">
+        </div>
+        <div class="input-row" style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:20px;">
+            <div class="input-wrap">
+                <label style="font-weight:700;">المحافظة</label>
+                <select id="govSelect" class="btn-outline" style="width:100%; border-radius:12px; margin-top:5px; height:45px; text-align:right;" onchange="updateDistricts()">
+                    <option value="">اختر المحافظة</option>
+                </select>
+            </div>
+            <div class="input-wrap">
+                <label style="font-weight:700;">المنطقة / الحي</label>
+                <select id="distSelect" class="btn-outline" style="width:100%; border-radius:12px; margin-top:5px; height:45px; text-align:right;">
+                    <option value="">اختر المنطقة</option>
+                </select>
+            </div>
+        </div>
+        <button onclick="registerOffice()" class="btn btn-primary" style="width:100%; padding:15px; border-radius:12px;">إرسال طلب التسجيل</button>
+    </div>
+
+    <script>
+        // Init Geo
+        const govSel = document.getElementById('govSelect');
+        IRAQ_GEO.governorates.forEach(g => {
+            const opt = document.createElement('option');
+            opt.value = g.id; opt.textContent = g.name.ar;
+            govSel.appendChild(opt);
+        });
+
+        function updateDistricts() {
+            const distSel = document.getElementById('distSelect');
+            distSel.innerHTML = '<option value="">اختر المنطقة</option>';
+            const selected = document.getElementById('govSelect').value;
+            if (IRAQ_GEO.districts[selected]) {
+                IRAQ_GEO.districts[selected].forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d.id; opt.textContent = d.name.ar;
+                    distSel.appendChild(opt);
+                });
+            }
+        }
+
+        function registerOffice() {
+            const name = document.getElementById('officeName').value;
+            const email = document.getElementById('officeEmail').value;
+            const gov = document.getElementById('govSelect').value;
+            const dist = document.getElementById('distSelect').value;
+
+            if (!name || !email || !gov) { alert('يرجى ملء جميع الحقول الأساسية'); return; }
+
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            if (users.some(u => u.email === email)) { alert('هذا البريد الإلكتروني مسجل بالفعل'); return; }
+
+            const newUser = {
+                name: name,
+                email: email,
+                role: 'agent',
+                status: 'pending',
+                office: name,
+                governorate: gov,
+                district: dist,
+                address: `${IRAQ_GEO.governorates.find(g=>g.id===gov).name.ar} - ${dist ? (IRAQ_GEO.districts[gov].find(d=>d.id===dist).name.ar) : ''}`,
+                createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            localStorage.setItem('myeqarat_users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            localStorage.setItem('isLoggedIn', 'true');
+            window.location.href = 'profile.html'; 
+        }
+    </script>
+</body>
+</html>

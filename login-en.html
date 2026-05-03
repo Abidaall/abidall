@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MyEqarat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #F8FAFC; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'Inter', sans-serif; }
+        .login-card { background: white; padding: 40px; border-radius: 24px; box-shadow: var(--shadow-lg); width: 100%; max-width: 400px; border: 1px solid var(--border-color); }
+        .login-card h1 { font-size: 2rem; font-weight: 800; margin-bottom: 10px; color: var(--text-main); }
+        .login-card p { color: var(--text-muted); margin-bottom: 30px; font-weight: 500; }
+        .input-wrap { margin-bottom: 20px; }
+        .input-wrap label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .input-wrap input { width: 100%; padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border-color); background: #F9FAFB; font-family: inherit; outline: none; transition: var(--transition); }
+        .input-wrap input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(2, 128, 144, 0.1); }
+        .btn-login { width: 100%; padding: 15px; border-radius: 12px; background: var(--primary); color: white; border: none; font-weight: 700; cursor: pointer; font-size: 1rem; margin-top: 10px; }
+        .btn-login:hover { background: var(--primary-hover); transform: translateY(-2px); }
+        .divider { text-align: center; margin: 25px 0; position: relative; }
+        .divider::before { content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--border-color); z-index: 1; }
+        .divider span { background: white; padding: 0 15px; position: relative; z-index: 2; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div style="text-align:center; margin-bottom: 30px;">
+            <div class="logo" style="justify-content:center; font-size: 2rem;"><i class="fa-solid fa-house-chimney"></i> MyEqarat</div>
+        </div>
+        <h1>Welcome Back</h1>
+        <p>Login to view premium listings and contact agents directly.</p>
+        
+        <form id="loginForm">
+            <div class="input-wrap">
+                <label>Email Address</label>
+                <input type="email" placeholder="name@company.com" required>
+            </div>
+            <div class="input-wrap">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">Sign In</button>
+        </form>
+
+        <div class="divider"><span>OR</span></div>
+        <button class="btn btn-outline" style="width:100%; padding:12px; border-radius:12px; font-weight:700;" onclick="alert('Google OAuth integration is pending backend deployment. Please use email for now.')"><i class="fa-brands fa-google"></i> Continue with Google</button>
+        
+        <p style="margin-top:30px; text-align:center; font-size:0.9rem;">
+            Don't have an account? <a href="signup-en.html" style="color:var(--primary); font-weight:700;">Sign up</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            const users = JSON.parse(localStorage.getItem('myeqarat_users') || '[]');
+            const existingUser = users.find(u => u.email === email);
+            
+            // Special Admin
+            if (email.includes('admin@myeqarat.iq')) {
+                localStorage.setItem('currentUser', JSON.stringify({ email: email, role: 'admin', name: 'Admin', status: 'active' }));
+                localStorage.setItem('admin_access', 'true');
+                window.location.href = 'admin.html';
+            } else if (existingUser) {
+                localStorage.setItem('currentUser', JSON.stringify(existingUser));
+                window.location.href = 'profile-en.html';
+            } else {
+                const newUser = { email: email, role: 'user', name: email.split('@')[0], status: 'active' };
+                users.push(newUser);
+                localStorage.setItem('myeqarat_users', JSON.stringify(users));
+                localStorage.setItem('currentUser', JSON.stringify(newUser));
+                window.location.href = 'profile-en.html';
+            }
+        });
+    </script>
+</body>
+</html>

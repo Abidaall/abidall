@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عەقارات - گەورەترین پلاتفۆرمی عەقارات لە عێراق و کوردستان</title>
+    <meta name="description" content="باشترین ماڵپەڕ بۆ کڕین و فرۆشتنی خانوو، شوقە، و زەوی لە هەولێر، سلێمانی، و بەغدا. متمانەی تەواو و بریکاری باوەڕپێکراو.">
+    <meta name="keywords" content="خانوو بۆ فرۆشتن لە هەولێر, شوقە لە بەغدا, زەوی لە سلێمانی, کرێی خانوو, عقاراتی کوردستان, عەقارات, MyEqarat">
+    <meta property="og:title" content="عەقارات - گەورەترین ماڵپەڕی عێراق بۆ عقارات">
+    <meta property="og:description" content="بەدوای باشترین ماڵدا دەگەڕێیت لە هەولێر یان بەغدا؟ عەقارات یارمەتیت دەدات.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css?v=2026_04_25_v1">
+    <style>
+        .hero-v2 {
+            background: linear-gradient(135deg, rgba(2, 128, 144, 0.7) 0%, rgba(43, 45, 66, 0.5) 100%), 
+                        url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .search-container-v2 { width: 100%; max-width: 850px; }
+        .hero-v2 h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .hero-v2 p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 40px; }
+
+        .region-pills { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .pill { background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 30px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); transition: 0.3s; }
+        .pill.active, .pill:hover { background: white; color: var(--primary); }
+
+        .search-bar-v2 { background: white; padding: 10px; border-radius: 60px; display: flex; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .search-bar-v2 input { flex: 1; border: none; padding: 0 25px; outline: none; font-size: 1.1rem; border-radius: 60px; font-family: inherit; }
+        .btn-search-v2 { background: var(--primary); color: white; border: none; padding: 15px 35px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-search-v2:hover { background: var(--primary-hover); transform: scale(1.02); }
+
+        .market-widget { background: white; padding: 15px 0; border-bottom: 1px solid #eee; display: flex; justify-content: center; gap: 60px; font-size: 0.9rem; font-weight: 700; }
+        .market-item { display: flex; align-items: center; gap: 8px; color: #64748B; }
+
+        /* Neighborhood Cards */
+        .neighborhood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 60px; }
+        .n-card { height: 220px; border-radius: 20px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 25px; color: white; cursor: pointer; text-decoration: none; }
+        .n-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); transition: 0.3s; }
+        .n-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: 0.5s; }
+        .n-card:hover img { transform: scale(1.1); }
+        .n-title { position: relative; z-index: 1; font-weight: 700; font-size: 1.3rem; }
+
+        @media (max-width: 992px) {
+            .hero-v2 h1 { font-size: 2.2rem; }
+            .neighborhood-grid { grid-template-columns: 1fr 1fr; }
+            .market-widget { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-ku.html" class="logo"><i class="fa-solid fa-house-chimney"></i> عەقاراتی</a>
+            <nav class="nav-links">
+                <a href="index-ku.html" class="active">بۆ فرۆشتن</a>
+                <a href="new-projects-ku.html">پڕۆژەی نوێ</a>
+                <a href="sold-ku.html">نرخی خانوو</a>
+                <a href="agents-ku.html">بریکارەکان</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-outline" style="font-family:'Cairo';">العربية</a>
+                <a href="index-en.html" class="btn btn-outline" style="font-family:'Inter';">English</a>
+                <div class="agent-avatar" style="width:40px; height:40px; cursor:pointer;" onclick="location.href='profile-ku.html'">ع</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-v2">
+        <div class="search-container-v2">
+            <h1>ڕێبەرە زیرەکەکەت، بە زانیاری ناوخۆیی</h1>
+            <p>گەشتت بەرەو ماڵە نوێیەکەت لێرەوە لە عێراق دەست پێدەکات.</p>
+            
+            <div class="region-pills">
+                <div class="pill active">هەموو شوێنەکان</div>
+                <div class="pill">هەولێر</div>
+                <div class="pill">بەغدا (مەنسور)</div>
+                <div class="pill">سلێمانی</div>
+                <div class="pill">دهۆک</div>
+                <div class="pill">بەسرە</div>
+            </div>
+
+            <div class="search-bar-v2">
+                <input type="text" placeholder="بگەڕێ بۆ ناوچە، پڕۆژە، یان ناوی شەقام...">
+                <button class="btn-search-v2">بگەڕێ لە ١٥٠ هەزار+ خانوو</button>
+            </div>
+            
+            <div style="margin-top:20px;">
+                <button class="btn" style="background:linear-gradient(135deg, #FF6B6B 0%, #E36414 100%); color:white; border:none; padding:12px 30px; border-radius:15px; font-weight:800; cursor:pointer; box-shadow:0 10px 20px rgba(227, 100, 20, 0.3);" onclick="startMatchingWizard()">
+                    <i class="fa-solid fa-sparkles"></i> ماڵێکم بۆ بدۆزەرەوە (گەڕانی زیرەک)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="market-widget">
+        <div class="market-item">
+            <span>نیشاندەری نرخ</span>
+            <span style="color:#2E7D32;"><i class="fa-solid fa-caret-up"></i> +٢.٤٪</span>
+        </div>
+        <div class="market-item">
+            <span>تێکڕای م² (بەغدا)</span>
+            <span style="color:#2E7D32;"><i class="fa-solid fa-caret-up"></i> ١.٥M د.ع</span>
+        </div>
+        <div class="market-item">
+            <span>داواکاری لە هەولێر</span>
+            <span style="color:#028090;">زور بەرزە</span>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="section-header">
+            <h2>گەڕەکە بەناوبانگەکان ببینە</h2>
+            <a href="#propertyGrid" style="color:var(--primary); font-weight:700;">هەمووی ببینە</a>
+        </section>
+
+        <div class="neighborhood-grid">
+            <div class="n-card" data-city="basra" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sayyab_statue_in_Basra.jpg/800px-Sayyab_statue_in_Basra.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">بەسرە</span>
+            </div>
+            <div class="n-card" data-city="baghdad" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Al-Shaheed_Monument.jpg/800px-Al-Shaheed_Monument.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">بەغدا</span>
+            </div>
+            <div class="n-card" data-city="erbil" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Erbil_Citadel_Hawler.jpg/800px-Erbil_Citadel_Hawler.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">هەولێر</span>
+            </div>
+            <div class="n-card" data-city="sulaymaniyah" style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent), url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Grand_Millennium_Hotel_Sulaymaniyah.jpg/800px-Grand_Millennium_Hotel_Sulaymaniyah.jpg'); background-size: cover; background-position: center;">
+                <span class="n-title">سلێمانی</span>
+            </div>
+        </div>
+
+        <div class="list-map-layout" style="display: grid; grid-template-columns: 1fr 450px; gap: 40px;">
+            <div class="list-column">
+                <div class="section-header" style="margin-bottom: 20px;">
+                    <h3>دوایین خانووە هەڵبژێردراوەکان</h3>
+                </div>
+
+                <!-- Secondary Filter Bar -->
+                <div class="advanced-filters" style="display:flex; gap:10px; margin-bottom:30px; overflow-x:auto; padding-bottom:10px;">
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">جۆری خانوو</option>
+                        <option value="House">خانوو / ڤێلا</option>
+                        <option value="Apartment">شوقە</option>
+                        <option value="Land">زەوی</option>
+                    </select>
+                    <select id="bedroomFilter" class="filter-select">
+                        <option value="">ژوورەکان</option>
+                        <option value="1">١+ ژوور</option>
+                        <option value="2">٢+ ژوور</option>
+                        <option value="3">٣+ ژوور</option>
+                        <option value="4">٤+ ژوور</option>
+                    </select>
+                    <select id="priceMinFilter" class="filter-select">
+                        <option value="">کەمترین نرخ</option>
+                        <option value="50000">$٥٠,٠٠٠</option>
+                        <option value="100000">$١٠٠,٠٠٠</option>
+                        <option value="250000">$٢٥٠,٠٠٠</option>
+                    </select>
+                    <select id="priceMaxFilter" class="filter-select">
+                        <option value="">بەرزترین نرخ</option>
+                        <option value="200000">$٢٠٠,٠٠٠</option>
+                        <option value="500000">$٥٠٠,٠٠٠</option>
+                        <option value="1000000">$١,٠٠٠,٠٠٠+</option>
+                    </select>
+                </div>
+                <style>
+                    .filter-select { padding:10px 15px; border-radius:12px; border:1px solid var(--border-color); font-family:inherit; font-weight:700; outline:none; cursor:pointer; }
+                    .filter-select:focus { border-color:var(--primary); }
+                </style>
+
+                <div class="property-grid" id="propertyGrid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                    <!-- Loaded from properties.js -->
+                </div>
+            </div>
+            <div class="map-column">
+                <div id="map" style="height: 100%; border-radius: 24px; border: 1px solid var(--border-color); position: sticky; top: 100px;"></div>
+            </div>
+        </div>
+
+        <section class="seo-content-section" style="margin: 80px 0; padding: 60px; background: white; border-radius: 32px; border: 1px solid var(--border-color);">
+            <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 25px;">ڕێبەری سەرەکی بۆ عقاراتی عێراق</h2>
+            <div style="column-count: 2; column-gap: 40px; line-height: 1.8; color: var(--text-muted); font-size: 1.05rem;">
+                <p>بازاڕی <b>عقاراتی عێراق</b> شوێنێکی پڕ لە گەشە و هەلی وەبەرهێنانی بەرزە. <b>عەقارات</b> وەک باشترین دەروازە خزمەتت دەکات بۆ دۆزینەوەی باشترین شوێنی نیشتەجێبوون. ئەگەر بە دوای <b>شوقە بۆ فرۆشتن لە بەغدا</b> دەگەڕێیت—بەتایبەت لە ناوچە بەناوبانگەکان وەک <b>مەنسور</b> یان <b>یەرمووک</b>—ماڵپەڕەکەمان زانیاری ورد و ڕاستت بۆ دابین دەکات.</p>
+                <p style="margin-top: 20px;">لە باکوور، <b>هەولێر</b> بەردەوامە لە پێشەنگی بە پڕۆژە ناوازەکانی وەک <b>ئیم پایەر وۆرلد</b>، <b>گوندی ئینگلیزی</b>، و <b>دریم سیتی</b>. ئامانجی ئێمە ئاسانکردنی پرۆسەی بەراوردکردنی <b>نرخی خانوو لە هەولێر</b> و سلێمانییە. ئێمە تەنها لیستمان نییە؛ ئێمە سیستمێکی زیرەکمان هەیە بۆ دۆزینەوەی ماڵ بە زیرەکی دەستکرد.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 80px 0 40px; background: #fff; border-top: 1px solid var(--border-color);">
+        <div class="container footer-grid">
+            <div>
+                <div class="logo" style="margin-bottom: 20px;"><i class="fa-solid fa-house-chimney"></i> عەقاراتی</div>
+                <p style="color: var(--text-muted); line-height: 1.6;">جێی متمانەترین ماڵپەڕی عقارات لە عێراق. ئێمە کڕیار، فرۆشیار و بریکارەکان بەیەکەوە دەبەستینەوە.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">پلاتفۆرم</h4>
+                <ul style="list-style: none; padding: 0; line-height: 2;">
+                    <li><a href="sold-ku.html" style="text-decoration: none; color: var(--text-muted);">نرخە فرۆشراوەکان</a></li>
+                    <li><a href="agents-ku.html" style="text-decoration: none; color: var(--text-muted);">بریکارە شارەزاکان</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">پەیوەندی</h4>
+                <p style="color: var(--text-muted); line-height: 1.5;">هەولێر، ئیم پایەر وۆرلد<br>info@myeqarat.iq</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/properties.js?v=2026_04_25_v1"></script>
+    <script src="js/main.js?v=2026_04_25_v1"></script>
+</body>
+</html>
